@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 - Environmental Care</title>
+<style>
+  :root { --primary: #2E8B57; --bad: #c0392b; --bg: #f9fbf9; --card: #ffffff; --text: #2f3630; }
+  body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); }
+  .container { max-width: 1000px; margin: 0 auto; padding: 30px 20px; }
+  .header { text-align: center; margin-bottom: 40px; }
+  .header h1 { color: var(--primary); font-size: 2.5rem; margin-bottom: 10px; }
+  .header p { font-size: 1.1rem; color: #555; max-width: 700px; margin: 0 auto; }
+  
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+  
+  .card { 
+    background: var(--card); border-radius: 16px; padding: 25px; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+  
+  .card.positive { border-top: 6px solid var(--primary); }
+  .card.negative { border-top: 6px solid var(--bad); }
+  
+  .card h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+  .positive h2 { color: var(--primary); }
+  .negative h2 { color: var(--bad); }
+  
+  .vocab-list { list-style: none; padding: 0; margin: 0; }
+  .vocab-list li { 
+    padding: 12px 15px; margin-bottom: 10px; border-radius: 8px; 
+    background: #f1f5f2; font-size: 1.1rem; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .vocab-list li:hover { background: #e4ede6; }
+  .negative .vocab-list li { background: #fdf2f1; }
+  .negative .vocab-list li:hover { background: #fbe5e3; }
+  
+  .vocab-list li span.def { font-weight: 400; font-size: 0.95rem; color: #666; opacity: 0; transition: opacity 0.3s; }
+  .vocab-list li:hover span.def { opacity: 1; }
+  
+  .exercise-section {
+    margin-top: 40px; background: white; padding: 30px; border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px dashed #b2d8b2;
+  }
+  .exercise-section h3 { margin-top: 0; color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 10px;}
+  
+  .question-box { margin-bottom: 20px; padding: 20px; background: #fcfcfc; border-radius: 10px; border: 1px solid #eee; }
+  .question-box p { font-weight: 600; margin-top: 0; font-size: 1.1rem; }
+  
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .btn-option { 
+    background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 8px; 
+    padding: 12px; cursor: pointer; font-size: 1rem; text-align: center; transition: all 0.2s;
+  }
+  .btn-option:hover { background: #e9ecef; border-color: #ced4da; }
+  .btn-option.correct { background: #d4edda; border-color: #c3e6cb; color: #155724; }
+  .btn-option.incorrect { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+  
+  .btn-action { 
+    background: var(--primary); color: white; border: none; padding: 12px 24px;
+    border-radius: 8px; font-size: 1.1rem; cursor: pointer; font-weight: bold;
+    transition: background 0.2s; margin-top: 10px;
+  }
+  .btn-action:hover { background: #236b43; }
+  
+  .fill-input {
+    padding: 10px; font-size: 1.1rem; border: 2px solid #ccc; border-radius: 6px;
+    width: 200px; margin-right: 10px;
+  }
+  
+  .feedback { margin-top: 15px; font-weight: bold; display: none; }
+  .feedback.good { color: var(--primary); }
+  .feedback.bad { color: var(--bad); }
+  
+  .score-box { text-align: center; font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-top: 30px; display: none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Unit 3: Care and Prevention</h1>
+    <p>Explore positive actions to protect our community and bad habits we should avoid. Hover over the words to reveal their meaning.</p>
+  </div>
+  
+  <div class="grid">
+    <div class="card positive">
+      <h2>💚 Positive Actions</h2>
+      <p>Actions that help the environment:</p>
+      <ul class="vocab-list">
+        <li>Recycle <span class="def">Use materials again</span></li>
+        <li>Reuse <span class="def">Use something one more time</span></li>
+        <li>Save water <span class="def">Don't waste water</span></li>
+        <li>Plant a tree <span class="def">Grow new nature</span></li>
+      </ul>
+    </div>
+    
+    <div class="card negative">
+      <h2>⚠️ Actions to Avoid</h2>
+      <p>Bad habits that hurt the planet:</p>
+      <ul class="vocab-list">
+        <li>Pollute <span class="def">Make nature dirty</span></li>
+        <li>Litter <span class="def">Throw trash on the street</span></li>
+        <li>Waste water <span class="def">Use too much water</span></li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="exercise-section">
+    <h3>Exercise 1: Multiple Choice</h3>
+    <div class="question-box" id="q1">
+      <p>1. Which action means "to use something one more time"?</p>
+      <div class="options-grid">
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q1')">Litter</button>
+        <button class="btn-option" onclick="checkAnswer(this, true, 'q1')">Reuse</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q1')">Pollute</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q1')">Waste</button>
+      </div>
+      <div class="feedback" id="fb-q1"></div>
+    </div>
+  </div>
+
+  <div class="exercise-section">
+    <h3>Exercise 2: True or False</h3>
+    <div class="question-box" id="q2">
+      <p>2. <i>"Plant a tree"</i> is a positive action for the community.</p>
+      <div class="options-grid">
+        <button class="btn-option" onclick="checkAnswer(this, true, 'q2')">True</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q2')">False</button>
+      </div>
+      <div class="feedback" id="fb-q2"></div>
+    </div>
+  </div>
+
+  <div class="exercise-section">
+    <h3>Exercise 3: Fill in the Blank</h3>
+    <div class="question-box" id="q3">
+      <p>3. Please _______ your plastic bottles to protect the environment.</p>
+      <input type="text" id="ans3" class="fill-input" placeholder="Type the verb here...">
+      <button class="btn-action" onclick="checkFillIn('ans3', 'fb-q3', 'recycle')">Check</button>
+      <div class="feedback" id="fb-q3"></div>
+    </div>
+  </div>
+
+  <div class="exercise-section">
+    <h3>Exercise 4: True or False</h3>
+    <div class="question-box" id="q4">
+      <p>4. <i>"Litter"</i> is a positive action.</p>
+      <div class="options-grid">
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q4')">True</button>
+        <button class="btn-option" onclick="checkAnswer(this, true, 'q4')">False</button>
+      </div>
+      <div class="feedback" id="fb-q4"></div>
+    </div>
+  </div>
+
+  <div class="exercise-section">
+    <h3>Exercise 5: Multiple Choice</h3>
+    <div class="question-box" id="q5">
+      <p>5. Which action means "to make air, water, or land dirty"?</p>
+      <div class="options-grid">
+        <button class="btn-option" onclick="checkAnswer(this, true, 'q5')">Pollute</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q5')">Save water</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q5')">Plant a tree</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q5')">Recycle</button>
+      </div>
+      <div class="feedback" id="fb-q5"></div>
+    </div>
+  </div>
+
+  <div class="exercise-section">
+    <h3>Exercise 6: Fill in the Blank</h3>
+    <div class="question-box" id="q6">
+      <p>6. We should _______ water when we take a shower.</p>
+      <input type="text" id="ans6" class="fill-input" placeholder="Type the verb here...">
+      <button class="btn-action" onclick="checkFillIn('ans6', 'fb-q6', 'save')">Check</button>
+      <div class="feedback" id="fb-q6"></div>
+    </div>
+  </div>
+
+  <div class="exercise-section">
+    <h3>Exercise 7: Multiple Choice</h3>
+    <div class="question-box" id="q7">
+      <p>7. Which action helps grow new nature?</p>
+      <div class="options-grid">
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q7')">Pollute</button>
+        <button class="btn-option" onclick="checkAnswer(this, true, 'q7')">Plant a tree</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q7')">Litter</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q7')">Waste water</button>
+      </div>
+      <div class="feedback" id="fb-q7"></div>
+    </div>
+  </div>
+
+  <div class="exercise-section">
+    <h3>Exercise 8: Fill in the Blank</h3>
+    <div class="question-box" id="q8">
+      <p>8. Don't _______ trash on the street.</p>
+      <input type="text" id="ans8" class="fill-input" placeholder="Type the verb here...">
+      <button class="btn-action" onclick="checkFillIn('ans8', 'fb-q8', 'litter')">Check</button>
+      <div class="feedback" id="fb-q8"></div>
+    </div>
+  </div>
+
+  <div class="exercise-section">
+    <h3>Exercise 9: Multiple Choice</h3>
+    <div class="question-box" id="q9">
+      <p>9. Which action means "to use materials again"?</p>
+      <div class="options-grid">
+        <button class="btn-option" onclick="checkAnswer(this, true, 'q9')">Recycle</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q9')">Pollute</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q9')">Litter</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q9')">Waste water</button>
+      </div>
+      <div class="feedback" id="fb-q9"></div>
+    </div>
+  </div>
+
+  <div class="exercise-section">
+    <h3>Exercise 10: True or False</h3>
+    <div class="question-box" id="q10">
+      <p>10. <i>"Save water"</i> is a good habit for the environment.</p>
+      <div class="options-grid">
+        <button class="btn-option" onclick="checkAnswer(this, true, 'q10')">True</button>
+        <button class="btn-option" onclick="checkAnswer(this, false, 'q10')">False</button>
+      </div>
+      <div class="feedback" id="fb-q10"></div>
+    </div>
+  </div>
+
+  <div class="score-box" id="total-score"></div>
+</div>
+
+<script>
+  let score = 0;
+  let totalQuestions = 10;
+
+  function checkAnswer(btn, isCorrect, qId) {
+    const parent = btn.parentElement;
+    const feedback = document.getElementById('fb-' + qId);
+    feedback.style.display = 'block';
+
+    if(isCorrect) {
+      btn.classList.add('correct');
+      feedback.innerText = 'Correct! 💚';
+      feedback.className = 'feedback good';
+      score++;
+    } else {
+      btn.classList.add('incorrect');
+      feedback.innerText = 'Incorrect. Try again!';
+      feedback.className = 'feedback bad';
+    }
+    
+    // Disable other buttons in this group
+    const siblings = parent.querySelectorAll('.btn-option');
+    siblings.forEach(sib => {
+      if(!sib.classList.contains('correct') && !sib.classList.contains('incorrect')) {
+        sib.disabled = true;
+        sib.style.opacity = '0.6';
+      }
+    });
+
+    updateScore();
+  }
+
+  function checkFillIn(inputId, feedbackId, correctAnswer) {
+    const input = document.getElementById(inputId);
+    const feedback = document.getElementById(feedbackId);
+    const val = input.value.trim().toLowerCase();
+    
+    feedback.style.display = 'block';
+    
+    if(val === correctAnswer.toLowerCase()) {
+      feedback.innerText = 'Correct! 💚';
+      feedback.className = 'feedback good';
+      input.style.borderColor = 'var(--primary)';
+      score++;
+    } else {
+      feedback.innerText = 'Incorrect. Hint: The correct answer is ' + correctAnswer + '.';
+      feedback.className = 'feedback bad';
+      input.style.borderColor = 'var(--bad)';
+    }
+    
+    input.disabled = true;
+    document.querySelector('#' + feedbackId + ' .btn-action').disabled = true;
+    
+    updateScore();
+  }
+
+  function updateScore() {
+    if(score >= 0) {
+      const scoreBox = document.getElementById('total-score');
+      scoreBox.style.display = 'block';
+      scoreBox.innerText = 'Your score: ' + score + ' / ' + totalQuestions;
+    }
+  }
+</script>
+
+</body>
+</html>
