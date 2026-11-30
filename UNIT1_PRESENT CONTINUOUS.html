@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inglés II · Unit 1 — Natural Phenomena and Climate Today</title>
+  <style>
+    :root {
+      --bg-canvas: #eef5f0;
+      --bg-gradient: radial-gradient(circle at 12% 10%, #dff0e5 0%, #eef5f0 48%, #e4efe8 100%);
+      --surface: #ffffff;
+      --surface-soft: #f5faf6;
+      --surface-accent: #e5f2e9;
+      --ink: #16261d;
+      --ink-muted: #4b6154;
+      --primary: #1b6b43;
+      --primary-dark: #124b2e;
+      --primary-light: #2b8a59;
+      --accent-amber: #d98218;
+      --accent-amber-bg: #fff6e5;
+      --danger: #c0392b;
+      --danger-bg: #fdecea;
+      --border: #cfe0d5;
+      --shadow-sm: 0 2px 8px rgba(18, 75, 46, 0.06);
+      --shadow-md: 0 12px 32px rgba(18, 75, 46, 0.10);
+      --shadow-lg: 0 20px 44px rgba(18, 75, 46, 0.13);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(27, 107, 67, 0.12);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--accent-amber));
+      transition: width var(--transition);
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 22px 18px 36px;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.88rem;
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .course-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(43, 138, 89, 0.18);
+    }
+
+    .jump-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jump-wrap label {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .jump-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .jump-select:focus {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 1px;
+    }
+
+    /* Slide container */
+    .slide {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(207, 224, 213, 0.8);
+      border-top: 6px solid var(--primary);
+      min-height: 66vh;
+      animation: slideIn 0.32s ease;
+    }
+
+    .slide.on {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Title slide */
+    .slide.title {
+      display: none;
+      text-align: center;
+      padding: 52px 32px;
+      background: linear-gradient(165deg, #ffffff 0%, #f4fbf6 100%);
+    }
+
+    .slide.title.on {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      color: var(--primary-dark);
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
+      line-height: 1.18;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      max-width: 22ch;
+    }
+
+    .sub {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin: 0 0 24px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 760px;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .meta-card span {
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    /* Section headings */
+    .slide-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--surface-accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    /* Lists */
+    ul.clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding: 12px 14px 12px 38px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      line-height: 1.48;
+    }
+
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 15px;
+      top: 11px;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Scene highlight box */
+    .scene-box {
+      background: linear-gradient(135deg, #f2faf5 0%, #e7f4ec 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin: 14px 0 18px;
+    }
+
+    .scene-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-inline {
+      background: rgba(27, 107, 67, 0.12);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    /* Tables */
+    .tw {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: var(--surface);
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    td {
+      border-top: 1px solid var(--border);
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.94rem;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: var(--surface-soft);
+    }
+
+    tbody tr:hover td {
+      background: #edf7f0;
+    }
+
+    /* Note callout */
+    .note {
+      background: var(--accent-amber-bg);
+      border: 1px solid #f4d396;
+      border-left: 4px solid var(--accent-amber);
+      color: #4d3309;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      margin-top: 10px;
+    }
+
+    /* Vocabulary flashcards */
+    .vocab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .mini-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mini-btn:hover {
+      background: var(--surface-accent);
+      border-color: var(--primary);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      min-height: 122px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+      box-shadow: var(--shadow-sm);
+      user-select: none;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+
+    .card .back {
+      display: none;
+      font-size: 0.88rem;
+      line-height: 1.42;
+    }
+
+    .card.f .front {
+      display: none;
+    }
+
+    .card.f .back {
+      display: block;
+    }
+
+    .card.f {
+      background: var(--accent-amber-bg);
+      border-color: #eab95c;
+    }
+
+    .front {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .card-hint {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* Quiz & Practice */
+    .q, .g {
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .q p:first-child, .g p:first-child {
+      margin-bottom: 10px;
+    }
+
+    .opt-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt {
+      padding: 8px 16px;
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .opt:hover:not(:disabled) {
+      background: var(--surface-accent);
+      transform: translateY(-1px);
+    }
+
+    .opt.ok {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .opt.no {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .fb {
+      margin-top: 10px;
+      margin-bottom: 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      padding: 9px 12px;
+      border: 1.5px solid #b7cbbd;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      min-width: 210px;
+      max-width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color var(--transition);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 107, 67, 0.14);
+    }
+
+    .g button {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .g button:hover {
+      background: var(--primary-dark);
+    }
+
+    .res {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Bottom navigation */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav button {
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav button:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #pg {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 14px 12px 28px;
+      }
+      .slide {
+        padding: 20px 16px;
+        border-radius: 14px;
+      }
+      .slide.title {
+        padding: 32px 18px;
+      }
+      .cards {
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      }
+      .nav button {
+        padding: 9px 14px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="course-tag">
+        <span class="course-dot"></span>
+        <span>Inglés II · Unit 1 · Present Continuous</span>
+      </div>
+      <div class="jump-wrap">
+        <label for="slideJump">Slide:</label>
+        <select id="slideJump" class="jump-select" aria-label="Jump to slide"></select>
+      </div>
+    </header>
+
+    <section class="slide title" data-i="0">
+      <span class="hero-badge">Interactive Presentation · Unit 1</span>
+      <h1>Natural Phenomena and Climate Today</h1>
+      <p class="sub">Inglés II · Licenciatura en Educación Ambiental y Gestión de Riesgo · UVEG</p>
+      <div class="hero-meta">
+        <div class="meta-card">
+          <strong>Grammar Focus</strong>
+          <span>Present Continuous (and Present Simple vs. Present Continuous)</span>
+        </div>
+        <div class="meta-card">
+          <strong>Reading &amp; Vocabulary</strong>
+          <span>Hazard, Vulnerability, Resilience &amp; Risk Alerts</span>
+        </div>
+        <div class="meta-card">
+          <strong>Interactive Practice</strong>
+          <span>14 Vocabulary Flashcards, Multiple-Choice Quiz &amp; Fill-in</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-i="1">
+      <span class="slide-kicker">01 · Warm-up</span>
+      <h2>What is happening?</h2>
+      <p>Imagine this scene in your community:</p>
+      <div class="scene-box">
+        <p>Heavy rain <span class="highlight-inline">is falling</span>. The river <span class="highlight-inline">is rising</span>. People <span class="highlight-inline">are looking</span> at the sky. A volunteer <span class="highlight-inline">is checking</span> the bridge.</p>
+      </div>
+      <p><strong>Think:</strong> Which words describe an action happening NOW? (<em>is falling, is rising, are looking, is checking</em>)</p>
+      <p>Today you will learn how to talk about events in progress and use key risk vocabulary.</p>
+    </section>
+
+    <section class="slide" data-i="2">
+      <span class="slide-kicker">02 · Learning Goals</span>
+      <h2>Objectives</h2>
+      <ul class="clean-list">
+        <li>Use present continuous (affirmative, negative, questions).</li>
+        <li>Contrast present simple (routines) and present continuous (now).</li>
+        <li>Use key vocabulary: hazard, disaster, vulnerability, resilience, shelter, volunteer, forecast, warning.</li>
+        <li>Write a short alert report about a hazard in progress.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-i="3">
+      <span class="slide-kicker">03 · Key Vocabulary</span>
+      <h2>Vocabulary (click each card)</h2>
+      <div class="vocab-toolbar">
+        <span>Click any card to flip between English, Spanish meaning, and example.</span>
+        <button type="button" class="mini-btn" id="resetCardsBtn">Reset all cards</button>
+      </div>
+      <div class="cards" id="vocabCards">
+        <div class="card" onclick="toggleCard(this)"><div class="front">hazard<div class="card-hint">Click to flip</div></div><div class="back"><b>peligro, amenaza</b><br><i>Floods are a hazard in many communities.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">disaster<div class="card-hint">Click to flip</div></div><div class="back"><b>desastre</b><br><i>A disaster happens when a hazard hits a community that cannot cope.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">vulnerability<div class="card-hint">Click to flip</div></div><div class="back"><b>vulnerabilidad</b><br><i>The old school has a high vulnerability to earthquakes.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">resilience<div class="card-hint">Click to flip</div></div><div class="back"><b>resiliencia</b><br><i>A resilient community recovers quickly.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">shelter<div class="card-hint">Click to flip</div></div><div class="back"><b>refugio</b><br><i>Two families are moving to a shelter.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">volunteer<div class="card-hint">Click to flip</div></div><div class="back"><b>voluntario/a</b><br><i>Volunteers are checking the bridge.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">forecast<div class="card-hint">Click to flip</div></div><div class="back"><b>pronóstico</b><br><i>The forecast says heavy rain is coming.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">warning<div class="card-hint">Click to flip</div></div><div class="back"><b>alerta, aviso</b><br><i>The radio is giving a warning.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">hurricane<div class="card-hint">Click to flip</div></div><div class="back"><b>huracán</b><br><i>A hurricane is approaching the coast.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">drought<div class="card-hint">Click to flip</div></div><div class="back"><b>sequía</b><br><i>The drought is affecting the crops.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">earthquake<div class="card-hint">Click to flip</div></div><div class="back"><b>sismo, terremoto</b><br><i>The ground is shaking: it is an earthquake!</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">landslide<div class="card-hint">Click to flip</div></div><div class="back"><b>deslave</b><br><i>A landslide is blocking the road.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">heat wave<div class="card-hint">Click to flip</div></div><div class="back"><b>ola de calor</b><br><i>A heat wave is hitting the region.</i></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="front">rainfall<div class="card-hint">Click to flip</div></div><div class="back"><b>precipitación, lluvia</b><br><i>Rainfall is increasing every hour.</i></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-i="4">
+      <span class="slide-kicker">04 · Reading Comprehension</span>
+      <h2>Reading recap: Key Ideas</h2>
+      <ul class="clean-list">
+        <li>A hazard is something that can cause harm (hurricane, earthquake, flood, fire).</li>
+        <li>A disaster happens when a hazard hits a community that cannot cope.</li>
+        <li>Disaster risk = hazard × vulnerability.</li>
+        <li>Vulnerability: people or places are easy to damage (physical, social, economic).</li>
+        <li>Resilience: the ability to resist a hazard and recover.</li>
+        <li>Disaster risk reduction (DRR): actions to prevent new risks and reduce existing risks.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-i="5">
+      <span class="slide-kicker">05 · Grammar Contrast</span>
+      <h2>Present Simple vs Present Continuous</h2>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th>Present Simple</th>
+              <th>Present Continuous</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Use</strong></td>
+              <td>Routines, facts, general truths</td>
+              <td>Actions happening now or around now</td>
+            </tr>
+            <tr>
+              <td><strong>Form</strong></td>
+              <td>subject + verb (he/she/it + s)</td>
+              <td>subject + am/is/are + verb-ing</td>
+            </tr>
+            <tr>
+              <td><strong>Time words</strong></td>
+              <td>always, usually, every day, on Mondays</td>
+              <td>now, at the moment, today, currently, right now</td>
+            </tr>
+            <tr>
+              <td><strong>Example</strong></td>
+              <td>Volunteers clean the shelter every Saturday.</td>
+              <td>Volunteers are cleaning the shelter now.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide" data-i="6">
+      <span class="slide-kicker">06 · Affirmative Structure</span>
+      <h2>Present Continuous: Affirmative</h2>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>be</th>
+              <th>verb-ing</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>I</td>
+              <td>am</td>
+              <td>working</td>
+              <td>I am checking the forecast.</td>
+            </tr>
+            <tr>
+              <td>He / She / It</td>
+              <td>is</td>
+              <td>raining</td>
+              <td>It is raining heavily.</td>
+            </tr>
+            <tr>
+              <td>You / We / They</td>
+              <td>are</td>
+              <td>moving</td>
+              <td>They are moving to a shelter.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Short forms:</strong> I'm, he's, she's, it's, we're, you're, they're.</p>
+    </section>
+
+    <section class="slide" data-i="7">
+      <span class="slide-kicker">07 · Negative &amp; Questions</span>
+      <h2>Present Continuous: Negative and Questions</h2>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Form</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Negative</strong></td>
+              <td>subject + am/is/are + NOT + verb-ing</td>
+              <td>The families are not (aren't) leaving yet.</td>
+            </tr>
+            <tr>
+              <td><strong>Yes/No question</strong></td>
+              <td>Am/Is/Are + subject + verb-ing?</td>
+              <td>Is the river rising? Yes, it is. / No, it isn't.</td>
+            </tr>
+            <tr>
+              <td><strong>Wh- question</strong></td>
+              <td>Wh- word + am/is/are + subject + verb-ing?</td>
+              <td>Where are people going? What is the radio saying?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide" data-i="8">
+      <span class="slide-kicker">08 · Spelling Rules</span>
+      <h2>Spelling the -ing Form</h2>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Examples</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Most verbs: add -ing</td>
+              <td>help → helping, check → checking</td>
+            </tr>
+            <tr>
+              <td>Verbs ending in -e: drop the e</td>
+              <td>make → making, evacuate → evacuating</td>
+            </tr>
+            <tr>
+              <td>Short verbs (consonant-vowel-consonant): double the last letter</td>
+              <td>get → getting, run → running, stop → stopping</td>
+            </tr>
+            <tr>
+              <td>Verbs ending in -y: just add -ing</td>
+              <td>stay → staying, try → trying</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Careful:</strong> some verbs are not usually used in continuous (know, want, need, believe, like).</p>
+    </section>
+
+    <section class="slide" data-i="9">
+      <span class="slide-kicker">09 · Contextual Examples</span>
+      <h2>Examples with Hazards</h2>
+      <ul class="clean-list">
+        <li>A hurricane is approaching the coast.</li>
+        <li>The drought is affecting the crops.</li>
+        <li>The ground isn't shaking now. The earthquake is over.</li>
+        <li>Are the authorities giving a warning? Yes, they are.</li>
+        <li>What are volunteers doing? They are carrying water and food.</li>
+        <li>Rainfall is increasing, so the community is preparing.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-i="10">
+      <span class="slide-kicker">10 · Interactive Quiz</span>
+      <h2>Quiz: Choose the correct answer</h2>
+
+      <div class="q" data-a="0">
+        <p><b>1.</b> Right now, the river ____ in the mountains.</p>
+        <div class="opt-group">
+          <button type="button" class="opt" onclick="ans(this,0)">is rising</button>
+          <button type="button" class="opt" onclick="ans(this,1)">rises</button>
+          <button type="button" class="opt" onclick="ans(this,2)">rise</button>
+        </div>
+        <p class="fb" hidden>Evento en curso: is + verbo-ing.</p>
+      </div>
+
+      <div class="q" data-a="1">
+        <p><b>2.</b> Volunteers ____ the shelter every Saturday. (routine)</p>
+        <div class="opt-group">
+          <button type="button" class="opt" onclick="ans(this,0)">are cleaning</button>
+          <button type="button" class="opt" onclick="ans(this,1)">clean</button>
+          <button type="button" class="opt" onclick="ans(this,2)">cleaning</button>
+        </div>
+        <p class="fb" hidden>Rutina = presente simple.</p>
+      </div>
+
+      <div class="q" data-a="0">
+        <p><b>3.</b> People ____ to the shelter yet.</p>
+        <div class="opt-group">
+          <button type="button" class="opt" onclick="ans(this,0)">aren't moving</button>
+          <button type="button" class="opt" onclick="ans(this,1)">don't moving</button>
+          <button type="button" class="opt" onclick="ans(this,2)">not are moving</button>
+        </div>
+        <p class="fb" hidden>Negativo: are not / aren't + verbo-ing.</p>
+      </div>
+
+      <div class="q" data-a="1">
+        <p><b>4.</b> ____ the radio giving new information?</p>
+        <div class="opt-group">
+          <button type="button" class="opt" onclick="ans(this,0)">Does</button>
+          <button type="button" class="opt" onclick="ans(this,1)">Is</button>
+          <button type="button" class="opt" onclick="ans(this,2)">Are</button>
+        </div>
+        <p class="fb" hidden>Pregunta: Is/Are + sujeto + verbo-ing. "Radio" es singular.</p>
+      </div>
+
+      <div class="q" data-a="2">
+        <p><b>5.</b> A ____ is something that can cause harm.</p>
+        <div class="opt-group">
+          <button type="button" class="opt" onclick="ans(this,0)">shelter</button>
+          <button type="button" class="opt" onclick="ans(this,1)">forecast</button>
+          <button type="button" class="opt" onclick="ans(this,2)">hazard</button>
+        </div>
+        <p class="fb" hidden>Hazard = peligro, amenaza.</p>
+      </div>
+
+      <div class="q" data-a="1">
+        <p><b>6.</b> A community that learns, organizes and recovers has ____.</p>
+        <div class="opt-group">
+          <button type="button" class="opt" onclick="ans(this,0)">vulnerability</button>
+          <button type="button" class="opt" onclick="ans(this,1)">resilience</button>
+          <button type="button" class="opt" onclick="ans(this,2)">drought</button>
+        </div>
+        <p class="fb" hidden>Resilience = capacidad de resistir y recuperarse.</p>
+      </div>
+
+      <div class="q" data-a="1">
+        <p><b>7.</b> The wind is ____ stronger.</p>
+        <div class="opt-group">
+          <button type="button" class="opt" onclick="ans(this,0)">geting</button>
+          <button type="button" class="opt" onclick="ans(this,1)">getting</button>
+          <button type="button" class="opt" onclick="ans(this,2)">gettting</button>
+        </div>
+        <p class="fb" hidden>Verbo corto CVC: se duplica la consonante (get → getting).</p>
+      </div>
+    </section>
+
+    <section class="slide" data-i="11">
+      <span class="slide-kicker">11 · Guided Writing</span>
+      <h2>Practice: Complete the sentences</h2>
+
+      <div class="g" data-acc='["is falling"]'>
+        <p>1. Heavy rain ____ (fall) in the mountains.</p>
+        <div class="input-row">
+          <input type="text" placeholder="Write your answer" aria-label="Sentence 1 answer" />
+          <button type="button" onclick="chk(this)">Check</button>
+          <span class="res"></span>
+        </div>
+      </div>
+
+      <div class="g" data-acc='["aren't evacuating", "are not evacuating"]'>
+        <p>2. We ____ (not / evacuate) now.</p>
+        <div class="input-row">
+          <input type="text" placeholder="Write your answer" aria-label="Sentence 2 answer" />
+          <button type="button" onclick="chk(this)">Check</button>
+          <span class="res"></span>
+        </div>
+      </div>
+
+      <div class="g" data-acc='["are going", "are the families going"]'>
+        <p>3. Where ____ the families ____ (go)?</p>
+        <div class="input-row">
+          <input type="text" placeholder="Write your answer" aria-label="Sentence 3 answer" />
+          <button type="button" onclick="chk(this)">Check</button>
+          <span class="res"></span>
+        </div>
+      </div>
+
+      <div class="g" data-acc='["are helping"]'>
+        <p>4. The firefighters ____ (help) people at the moment.</p>
+        <div class="input-row">
+          <input type="text" placeholder="Write your answer" aria-label="Sentence 4 answer" />
+          <button type="button" class="res">Check</button>
+          <span class="res"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-i="12">
+      <span class="slide-kicker">12 · Reflection &amp; Next Step</span>
+      <h2>Exit Ticket</h2>
+      <ul class="clean-list">
+        <li>1. Write one sentence in present continuous about the weather today.</li>
+        <li>2. Write one routine with present simple about your community.</li>
+        <li>3. Which word from the glossary is the most useful for your career? Why?</li>
+        <li>See you in Activity 1: Weather &amp; Alert Report!</li>
+      </ul>
+    </section>
+
+    <nav class="nav" aria-label="Slide navigation">
+      <button type="button" id="prevBtn" onclick="go(-1)">◀ Back</button>
+      <span id="pg"></span>
+      <button type="button" id="nextBtn" onclick="go(1)">Next ▶</button>
+    </nav>
+    <p class="kbd-hint">Tip: Use ← and → arrow keys to move between slides.</p>
+  </div>
+
+  <script>
+    let c = 0;
+    const S = Array.from(document.querySelectorAll('.slide'));
+    const jumpSelect = document.getElementById('slideJump');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    // Populate slide jump selector
+    S.forEach((s, idx) => {
+      const heading = s.querySelector('h1, h2');
+      const labelText = heading ? heading.textContent.trim() : `Slide ${idx + 1}`;
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${idx + 1}. ${labelText.slice(0, 44)}${labelText.length > 44 ? '…' : ''}`;
+      jumpSelect.appendChild(opt);
+    });
+
+    jumpSelect.addEventListener('change', (e) => {
+      c = Number(e.target.value);
+      show();
+    });
+
+    function show() {
+      S.forEach((s, i) => s.classList.toggle('on', i === c));
+      document.getElementById('pg').textContent = `${c + 1} / ${S.length}`;
+      jumpSelect.value = c;
+      progressBar.style.width = `${((c + 1) / S.length) * 100}%`;
+      prevBtn.disabled = c === 0;
+      nextBtn.disabled = c === S.length - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function go(d) {
+      c = Math.max(0, Math.min(S.length - 1, c + d));
+      show();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    });
+
+    function toggleCard(card) {
+      card.classList.toggle('f');
+    }
+
+    document.getElementById('resetCardsBtn').addEventListener('click', () => {
+      document.querySelectorAll('#vocabCards .card.f').forEach((card) => {
+        card.classList.remove('f');
+      });
+    });
+
+    function ans(b, j) {
+      const q = b.closest('.q');
+      if (q.dataset.done) return;
+      q.dataset.done = '1';
+      const a = +q.dataset.a;
+      q.querySelectorAll('.opt').forEach((o, k) => {
+        o.disabled = true;
+        if (k === a) o.classList.add('ok');
+      });
+      if (j !== a) b.classList.add('no');
+      q.querySelector('.fb').hidden = false;
+    }
+
+    function chk(b) {
+      const g = b.closest('.g');
+      const acc = JSON.parse(g.dataset.acc);
+      const input = g.querySelector('input');
+      const v = input.value.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’']/g, "'");
+      const r = g.querySelector('.res');
+      if (acc.some((a) => a.toLowerCase().replace(/[’']/g, "'") === v)) {
+        r.textContent = '✔ Correct!';
+        r.style.color = '#1b6b43';
+      } else {
+        r.textContent = '✘ Try again. Hint: am/is/are + verb-ing';
+        r.style.color = '#c0392b';
+      }
+    }
+
+    // Fix button type on question 4 in slide 11 just in case
+    document.querySelectorAll('.g button').forEach((btn) => {
+      if (!btn.getAttribute('onclick')) {
+        btn.setAttribute('onclick', 'chk(this)');
+      }
+    });
+
+    show();
+  </script>
+</body>
+</html>
