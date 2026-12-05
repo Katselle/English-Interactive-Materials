@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inglés II · Unit 2 — Past Events and Community Response</title>
+  <style>
+    :root {
+      --bg-canvas: #eef5f0;
+      --bg-gradient: radial-gradient(circle at 12% 10%, #dff0e5 0%, #eef5f0 48%, #e4efe8 100%);
+      --surface: #ffffff;
+      --surface-soft: #f5faf6;
+      --surface-accent: #e5f2e9;
+      --ink: #16261d;
+      --ink-muted: #4b6154;
+      --primary: #1b6b43;
+      --primary-dark: #124b2e;
+      --primary-light: #2b8a59;
+      --accent-amber: #d98218;
+      --accent-amber-bg: #fff6e5;
+      --danger: #c0392b;
+      --danger-bg: #fdecea;
+      --border: #cfe0d5;
+      --shadow-sm: 0 2px 8px rgba(18, 75, 46, 0.06);
+      --shadow-md: 0 12px 32px rgba(18, 75, 46, 0.10);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(27, 107, 67, 0.12);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--accent-amber));
+      transition: width var(--transition);
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 18px 36px;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.88rem;
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .course-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(43, 138, 89, 0.18);
+    }
+
+    .jump-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jump-wrap label {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .jump-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .jump-select:focus {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 1px;
+    }
+
+    /* Slide container */
+    .slide {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(207, 224, 213, 0.85);
+      border-top: 6px solid var(--primary);
+      min-height: 68vh;
+      animation: slideIn 0.32s ease;
+    }
+
+    .slide.on {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Title & Finale slides */
+    .slide.title {
+      display: none;
+      text-align: center;
+      padding: 48px 32px;
+      background: linear-gradient(165deg, #ffffff 0%, #f3fbf5 100%);
+    }
+
+    .slide.title.on {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      color: var(--primary-dark);
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      line-height: 1.18;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      max-width: 24ch;
+    }
+
+    .sub {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin: 0 0 24px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 820px;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .meta-card span {
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .hero-cta {
+      margin-top: 26px;
+      padding: 12px 26px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .hero-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Section headings */
+    .slide-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--surface-accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    /* Lists */
+    ul.clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding: 12px 14px 12px 38px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      line-height: 1.48;
+    }
+
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 15px;
+      top: 11px;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Highlighted examples & rules */
+    .ex-box {
+      background: linear-gradient(135deg, #f2faf5 0%, #e7f4ec 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin: 10px 0;
+      font-size: 0.96rem;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .rule-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.93rem;
+    }
+
+    .rule-card strong {
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .note {
+      background: var(--accent-amber-bg);
+      border: 1px solid #f4d396;
+      border-left: 4px solid var(--accent-amber);
+      color: #4d3309;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      margin-top: 12px;
+    }
+
+    /* Tables */
+    .tw {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin: 14px 0;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: var(--surface);
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    td {
+      border-top: 1px solid var(--border);
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.94rem;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: var(--surface-soft);
+    }
+
+    tbody tr:hover td {
+      background: #edf7f0;
+    }
+
+    /* Interactive 3D Flashcards */
+    .vocab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .mini-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mini-btn:hover {
+      background: var(--surface-accent);
+      border-color: var(--primary);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      perspective: 900px;
+      min-height: 138px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 138px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card.f .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--border);
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .card:hover .card-face {
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+
+    .card-front {
+      background: linear-gradient(160deg, #ffffff 0%, #f3faf5 100%);
+    }
+
+    .card-emoji {
+      font-size: 1.75rem;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .card-word {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .card-hint {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .card-back {
+      background: var(--accent-amber-bg);
+      border-color: #eab95c;
+      transform: rotateY(180deg);
+      justify-content: center;
+    }
+
+    .card-trans {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #6b4407;
+      margin-bottom: 5px;
+    }
+
+    .card-example {
+      font-size: 0.81rem;
+      font-style: italic;
+      color: #3d2c10;
+      line-height: 1.35;
+    }
+
+    /* Interactive Practice Boxes */
+    .practice-item {
+      margin-bottom: 12px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      line-height: 1.7;
+    }
+
+    .practice-item input[type="text"],
+    .practice-item select {
+      padding: 7px 11px;
+      border: 1.5px solid #b7cbbd;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: var(--surface);
+      color: var(--ink);
+      margin: 0 4px;
+      transition: border-color var(--transition);
+    }
+
+    .practice-item input[type="text"]:focus,
+    .practice-item select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 107, 67, 0.14);
+    }
+
+    .fb {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-left: 8px;
+    }
+
+    .ok {
+      color: var(--primary);
+    }
+
+    .bad {
+      color: var(--danger);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-accent);
+    }
+
+    /* Bottom navigation */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav button {
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav button:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #pg {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 14px 12px 28px;
+      }
+      .slide {
+        padding: 20px 16px;
+        border-radius: 14px;
+      }
+      .slide.title {
+        padding: 32px 18px;
+      }
+      .cards {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+      .nav button {
+        padding: 9px 14px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="course-tag">
+        <span class="course-dot"></span>
+        <span>🌎 Inglés II · Unit 2 · Past Events &amp; Community Response</span>
+      </div>
+      <div class="jump-wrap">
+        <label for="slideJump">Slide:</label>
+        <select id="slideJump" class="jump-select" aria-label="Jump to slide"></select>
+      </div>
+    </header>
+
+    <!-- Slide 0: Cover -->
+    <section class="slide title" data-i="0">
+      <span class="hero-badge">📘 Interactive Grammar Presentation · Unit 2</span>
+      <h1>🌪️ Past Events and Community Response</h1>
+      <p class="sub">Inglés II · Licenciatura en Educación Ambiental y Gestión de Riesgo</p>
+      <div class="hero-meta">
+        <div class="meta-card">
+          <strong>🗂️ Vocabulary</strong>
+          <span>22 interactive flashcards with translations &amp; context examples</span>
+        </div>
+        <div class="meta-card">
+          <strong>⏳ Grammar Focus</strong>
+          <span>Past Simple, Past Continuous &amp; combined narrative structures</span>
+        </div>
+        <div class="meta-card">
+          <strong>🔗 Story Organization</strong>
+          <span>Sequence connectors &amp; guided interactive exercises</span>
+        </div>
+      </div>
+      <button type="button" class="hero-cta" onclick="go(1)">Start Presentation ▶</button>
+    </section>
+
+    <!-- Slide 1: Interactive Vocabulary -->
+    <section class="slide" data-i="1">
+      <span class="slide-kicker">01 · Key Vocabulary</span>
+      <h2>🗂️ Unit 2 Vocabulary</h2>
+      <div class="vocab-toolbar">
+        <span>These words will help you talk about past events and community response. <strong>Click any card to flip it!</strong></span>
+        <button type="button" class="mini-btn" id="resetCardsBtn">🔄 Reset all cards</button>
+      </div>
+      <div class="cards" id="vocabCards">
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">👷</span><span class="card-word">engineer</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">ingeniero/a</span><span class="card-example">"The engineer inspected the bridge after the storm."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🏞️</span><span class="card-word">dam</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">presa</span><span class="card-example">"Water levels rose quickly near the dam."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">📡</span><span class="card-word">monitor</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">monitorear</span><span class="card-example">"Experts monitored the river all night."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🏚️</span><span class="card-word">poverty</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">pobreza</span><span class="card-example">"Poverty increases a community's vulnerability."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🗺️</span><span class="card-word">planning</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">planeación</span><span class="card-example">"Good urban planning reduces flood risks."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🎒</span><span class="card-word">preparedness</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">preparación</span><span class="card-example">"Emergency preparedness saved many lives."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🔔</span><span class="card-word">drill</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">simulacro</span><span class="card-example">"Students practiced an earthquake drill at school."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🏘️</span><span class="card-word">neighbourhood</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">colonia, vecindario</span><span class="card-example">"The whole neighbourhood helped clean the streets."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🌊</span><span class="card-word">tsunami</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">tsunami</span><span class="card-example">"People moved to high ground after the tsunami alert."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">⚠️</span><span class="card-word">sign</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">señal</span><span class="card-example">"Cracks in the wall were an early warning sign."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🫨</span><span class="card-word">earthquake</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">sismo</span><span class="card-example">"A strong earthquake shook the coast yesterday."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🌧️</span><span class="card-word">flood</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">inundación</span><span class="card-example">"Heavy rain caused a severe flood in the valley."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">⛰️</span><span class="card-word">landslide</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">deslave</span><span class="card-example">"A landslide blocked the main highway."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🚶‍♂️</span><span class="card-word">evacuation</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">evacuación</span><span class="card-example">"The evacuation started before midnight."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🧱</span><span class="card-word">damage</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">daño</span><span class="card-example">"The hurricane caused major damage to roofs."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🚨</span><span class="card-word">emergency</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">emergencia</span><span class="card-example">"Local authorities declared a state of emergency."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🛟</span><span class="card-word">rescue</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">rescate</span><span class="card-example">"Rescue teams arrived quickly by boat."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">⛺</span><span class="card-word">shelter</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">refugio</span><span class="card-example">"Thirty families stayed at the community shelter."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🤝</span><span class="card-word">volunteer</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">voluntario/a</span><span class="card-example">"Volunteers distributed clean water and blankets."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🌱</span><span class="card-word">recover</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">recuperarse</span><span class="card-example">"The town worked together to recover after the storm."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">📢</span><span class="card-word">warn</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">advertir</span><span class="card-example">"The radio warned residents about rising water."</span></div>
+          </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front"><span class="card-emoji">🚒</span><span class="card-word">response</span><span class="card-hint">Click to flip</span></div>
+            <div class="card-face card-back"><span class="card-trans">respuesta</span><span class="card-example">"The community response was fast and organized."</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Past Simple -->
+    <section class="slide" data-i="2">
+      <span class="slide-kicker">02 · Completed Actions</span>
+      <h2>⏮️ 2. Past Simple: Form and Use</h2>
+      <p>We use the <strong>past simple</strong> to talk about finished actions in the past.</p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>✅ Affirmative</th>
+              <th>❌ Negative</th>
+              <th>❓ Question</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The river <strong>rose</strong> last night.</td>
+              <td>The river <strong>did not rise</strong> last night.</td>
+              <td><strong>Did</strong> the river rise last night?</td>
+            </tr>
+            <tr>
+              <td>Volunteers <strong>helped</strong> the families.</td>
+              <td>Volunteers <strong>did not help</strong> the families.</td>
+              <td><strong>Did</strong> volunteers help the families?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-grid">
+        <div class="rule-card">
+          <strong>🔹 Regular verbs: add -ed</strong>
+          help → helped, clean → cleaned, warn → warned.
+        </div>
+        <div class="rule-card">
+          <strong>🔸 Irregular verbs: they change completely</strong>
+          go → went, see → saw, take → took, have → had, be → was/were.
+        </div>
+      </div>
+      <div class="note">🕒 <strong>Time expressions:</strong> yesterday, last night, last week, two days ago, in 2021.</div>
+    </section>
+
+    <!-- Slide 3: Past Simple Spelling -->
+    <section class="slide" data-i="3">
+      <span class="slide-kicker">03 · Spelling Guide (-ed)</span>
+      <h2>✍️ 3. Past Simple: Spelling Rules</h2>
+      <div class="rule-grid">
+        <div class="rule-card">
+          <strong>📌 Rule 1: Most verbs: add -ed</strong>
+          work → worked, play → played, watch → watched.
+        </div>
+        <div class="rule-card">
+          <strong>📌 Rule 2: Verbs ending in -e: add -d</strong>
+          live → lived, hope → hoped, decide → decided.
+        </div>
+        <div class="rule-card">
+          <strong>📌 Rule 3: Consonant + y: change y to i and add -ed</strong>
+          study → studied, carry → carried, try → tried.
+        </div>
+        <div class="rule-card">
+          <strong>📌 Rule 4: Vowel + y: just add -ed</strong>
+          play → played, stay → stayed, enjoy → enjoyed.
+        </div>
+        <div class="rule-card">
+          <strong>📌 Rule 5: One-syllable verbs ending in CVC: double the last consonant and add -ed</strong>
+          stop → stopped, plan → planned, occur → occurred.
+        </div>
+        <div class="rule-card">
+          <strong>📌 Rule 6: Verbs ending in -w, -x, -y: just add -ed (no doubling)</strong>
+          show → showed, fix → fixed, stay → stayed.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Past Continuous -->
+    <section class="slide" data-i="4">
+      <span class="slide-kicker">04 · Actions in Progress</span>
+      <h2>🔄 4. Past Continuous: Form and Use</h2>
+      <p>We use the <strong>past continuous</strong> to describe an action in progress at a specific time in the past.</p>
+      <p><strong>🧩 Form:</strong> <code>was / were + verb-ing</code></p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>✅ Affirmative</th>
+              <th>❌ Negative</th>
+              <th>❓ Question</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>It <strong>was raining</strong>.</td>
+              <td>It <strong>was not raining</strong>.</td>
+              <td><strong>Was</strong> it raining?</td>
+            </tr>
+            <tr>
+              <td>People <strong>were evacuating</strong>.</td>
+              <td>People <strong>were not evacuating</strong>.</td>
+              <td><strong>Were</strong> people evacuating?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">🕒 <strong>Time expressions:</strong> at 7 p.m., while, when, all night.</div>
+    </section>
+
+    <!-- Slide 5: Past Continuous Spelling -->
+    <section class="slide" data-i="5">
+      <span class="slide-kicker">05 · Spelling Guide (-ing)</span>
+      <h2>🔤 5. Past Continuous: Spelling Rules for -ing</h2>
+      <div class="rule-grid">
+        <div class="rule-card">
+          <strong>📌 Rule 1: Most verbs: add -ing</strong>
+          work → working, play → playing, read → reading.
+        </div>
+        <div class="rule-card">
+          <strong>📌 Rule 2: Verbs ending in -e: drop the -e and add -ing</strong>
+          make → making, live → living, write → writing.
+        </div>
+        <div class="rule-card">
+          <strong>📌 Rule 3: One-syllable verbs ending in CVC: double the last consonant and add -ing</strong>
+          run → running, sit → sitting, stop → stopping, plan → planning.
+        </div>
+        <div class="rule-card">
+          <strong>📌 Rule 4: Verbs ending in -w, -x, -y: just add -ing (no doubling)</strong>
+          show → showing, fix → fixing, study → studying.
+        </div>
+        <div class="rule-card">
+          <strong>📌 Rule 5: Verbs ending in -ie: change -ie to -y and add -ing</strong>
+          lie → lying, die → dying, tie → tying.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Past Simple + Past Continuous -->
+    <section class="slide" data-i="6">
+      <span class="slide-kicker">06 · Combining Tenses</span>
+      <h2>⚡ 6. Past Simple + Past Continuous</h2>
+      <p>We often use both tenses in the same sentence:</p>
+      <ul class="clean-list">
+        <li>🌊 <strong>Past continuous</strong> = longer background action.</li>
+        <li>💥 <strong>Past simple</strong> = shorter action that interrupts it.</li>
+      </ul>
+      <div class="ex-box">📢 The river <strong>was rising</strong> when the authorities <strong>gave</strong> the warning.</div>
+      <div class="ex-box">🤝 While families <strong>were leaving</strong> their homes, volunteers <strong>arrived</strong> with food and water.</div>
+      <div class="ex-box">⛰️ It <strong>was raining</strong> heavily when the landslide <strong>happened</strong>.</div>
+    </section>
+
+    <!-- Slide 7: Sequence Connectors -->
+    <section class="slide" data-i="7">
+      <span class="slide-kicker">07 · Narrative Flow</span>
+      <h2>🔗 7. Sequence Connectors</h2>
+      <p>Use sequence connectors to organize the events of a story.</p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Connector</th>
+              <th>Use</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1️⃣ <strong>First</strong></td>
+              <td>The first event</td>
+              <td><strong>First</strong>, the rain started.</td>
+            </tr>
+            <tr>
+              <td>2️⃣ <strong>Then / Next</strong></td>
+              <td>The following event</td>
+              <td><strong>Then</strong>, the river rose.</td>
+            </tr>
+            <tr>
+              <td>3️⃣ <strong>After that</strong></td>
+              <td>A later event</td>
+              <td><strong>After that</strong>, families went to the shelter.</td>
+            </tr>
+            <tr>
+              <td>4️⃣ <strong>Finally</strong></td>
+              <td>The last event</td>
+              <td><strong>Finally</strong>, the community recovered.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Slide 8: Practice 1 -->
+    <section class="slide" data-i="8">
+      <span class="slide-kicker">08 · Interactive Practice</span>
+      <h2>✏️ 8. Practice: Past Simple or Past Continuous?</h2>
+      <div class="practice-item">
+        1. The authorities <input id="q1" size="10" placeholder="verb" aria-label="Question 1" /> (give) a warning yesterday. <span id="f1" class="fb"></span>
+      </div>
+      <div class="practice-item">
+        2. People <input id="q2" size="13" placeholder="verb" aria-label="Question 2" /> (leave) their homes when the flood started. <span id="f2" class="fb"></span>
+      </div>
+      <div class="practice-item">
+        3. Volunteers <input id="q3" size="10" placeholder="verb" aria-label="Question 3" /> (help) the families last week. <span id="f3" class="fb"></span>
+      </div>
+      <div class="practice-item">
+        4. It <input id="q4" size="13" placeholder="verb" aria-label="Question 4" /> (rain) when the landslide happened. <span id="f4" class="fb"></span>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" onclick="check1()">✅ Check answers</button>
+        <button type="button" class="btn-secondary" onclick="show1()">💡 Show answers</button>
+      </div>
+    </section>
+
+    <!-- Slide 9: Practice 2 -->
+    <section class="slide" data-i="9">
+      <span class="slide-kicker">09 · Interactive Practice</span>
+      <h2>🧩 9. Practice: Sequence Connectors</h2>
+      <p>Complete the story with: <strong>First, Then, After that, Finally</strong>.</p>
+      <div class="practice-item">
+        1️⃣ <select id="c1" aria-label="Connector 1"><option value=""></option><option>First</option><option>Then</option><option>After that</option><option>Finally</option></select>, the rain started. <span id="g1" class="fb"></span>
+      </div>
+      <div class="practice-item">
+        2️⃣ <select id="c2" aria-label="Connector 2"><option value=""></option><option>First</option><option>Then</option><option>After that</option><option>Finally</option></select>, the river rose and families left their homes. <span id="g2" class="fb"></span>
+      </div>
+      <div class="practice-item">
+        3️⃣ <select id="c3" aria-label="Connector 3"><option value=""></option><option>First</option><option>Then</option><option>After that</option><option>Finally</option></select>, volunteers arrived with food and water. <span id="g3" class="fb"></span>
+      </div>
+      <div class="practice-item">
+        4️⃣ <select id="c4" aria-label="Connector 4"><option value=""></option><option>First</option><option>Then</option><option>After that</option><option>Finally</option></select>, the community started to recover. <span id="g4" class="fb"></span>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" onclick="check2()">✅ Check answers</button>
+        <button type="button" class="btn-secondary" onclick="show2()">💡 Show answers</button>
+      </div>
+    </section>
+
+    <!-- Slide 10: Mini production -->
+    <section class="slide" data-i="10">
+      <span class="slide-kicker">10 · Writing Task</span>
+      <h2>📝 10. Mini Production</h2>
+      <p>Write a short story (4–5 sentences) about a past natural event in your community or in Mexico.</p>
+      <ul class="clean-list">
+        <li>⏳ Use the <strong>past simple</strong> and the <strong>past continuous</strong>.</li>
+        <li>🔗 Use at least <strong>three sequence connectors</strong>.</li>
+        <li>🗂️ Use at least <strong>four words</strong> from the vocabulary.</li>
+      </ul>
+      <div class="ex-box">
+        <strong>✨ Example:</strong> First, it was raining heavily. Then, the river was rising when the authorities gave a warning. After that, families went to the shelter. Finally, volunteers helped the community recover.
+      </div>
+    </section>
+
+    <!-- Slide 11: Completion -->
+    <section class="slide title" data-i="11">
+      <span class="hero-badge">🎉 Unit 2 Completed</span>
+      <h1>🌟 Great job!</h1>
+      <p class="sub">You reviewed the vocabulary, the past simple, the past continuous and sequence connectors.</p>
+      <div class="note" style="max-width: 680px; text-align: left;">
+        💡 <strong>Remember:</strong> Listen to the videos as many times as you need and review all the instructions before you submit your work.
+      </div>
+      <button type="button" class="hero-cta" onclick="go(0)">🔄 Start again</button>
+    </section>
+
+    <nav class="nav" aria-label="Slide navigation">
+      <button type="button" id="prevBtn" onclick="step(-1)">◀ Back</button>
+      <span id="pg"></span>
+      <button type="button" id="nextBtn" onclick="step(1)">Next ▶</button>
+    </nav>
+    <p class="kbd-hint">⌨️ Tip: Use ← and → arrow keys to move between slides.</p>
+  </div>
+
+  <script>
+    let c = 0;
+    const S = Array.from(document.querySelectorAll('.slide'));
+    const jumpSelect = document.getElementById('slideJump');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    S.forEach((s, idx) => {
+      const heading = s.querySelector('h1, h2');
+      const labelText = heading ? heading.textContent.trim() : `Slide ${idx + 1}`;
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${idx + 1}. ${labelText.slice(0, 44)}${labelText.length > 44 ? '…' : ''}`;
+      jumpSelect.appendChild(opt);
+    });
+
+    jumpSelect.addEventListener('change', (e) => {
+      c = Number(e.target.value);
+      show();
+    });
+
+    function show() {
+      S.forEach((s, i) => s.classList.toggle('on', i === c));
+      document.getElementById('pg').textContent = `${c + 1} / ${S.length}`;
+      jumpSelect.value = c;
+      progressBar.style.width = `${((c + 1) / S.length) * 100}%`;
+      prevBtn.disabled = c === 0;
+      nextBtn.disabled = c === S.length - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function go(n) {
+      c = Math.max(0, Math.min(S.length - 1, n));
+      show();
+    }
+
+    function step(d) {
+      go(c + d);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    });
+
+    function toggleCard(card) {
+      card.classList.toggle('f');
+    }
+
+    document.getElementById('resetCardsBtn').addEventListener('click', () => {
+      document.querySelectorAll('#vocabCards .card.f').forEach((card) => {
+        card.classList.remove('f');
+      });
+    });
+
+    const a1 = ['gave', 'were leaving', 'helped', 'was raining'];
+    function check1() {
+      ['q1', 'q2', 'q3', 'q4'].forEach((id, i) => {
+        const v = document.getElementById(id).value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const f = document.getElementById('f' + (i + 1));
+        if (v === a1[i]) {
+          f.textContent = '✔ Correct!';
+          f.className = 'fb ok';
+        } else {
+          f.textContent = '✘ Try again.';
+          f.className = 'fb bad';
+        }
+      });
+    }
+
+    function show1() {
+      ['q1', 'q2', 'q3', 'q4'].forEach((id, i) => {
+        document.getElementById(id).value = a1[i];
+        const f = document.getElementById('f' + (i + 1));
+        f.textContent = '✔ Correct!';
+        f.className = 'fb ok';
+      });
+    }
+
+    const a2 = ['First', 'Then', 'After that', 'Finally'];
+    function check2() {
+      ['c1', 'c2', 'c3', 'c4'].forEach((id, i) => {
+        const v = document.getElementById(id).value;
+        const f = document.getElementById('g' + (i + 1));
+        if (v === a2[i]) {
+          f.textContent = '✔ Correct!';
+          f.className = 'fb ok';
+        } else {
+          f.textContent = '✘ Try again.';
+          f.className = 'fb bad';
+        }
+      });
+    }
+
+    function show2() {
+      ['c1', 'c2', 'c3', 'c4'].forEach((id, i) => {
+        document.getElementById(id).value = a2[i];
+        const f = document.getElementById('g' + (i + 1));
+        f.textContent = '✔ Correct!';
+        f.className = 'fb ok';
+      });
+    }
+
+    show();
+  </script>
+</body>
+</html>
