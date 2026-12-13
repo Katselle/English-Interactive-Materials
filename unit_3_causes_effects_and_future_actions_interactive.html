@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inglés II · Unit 3 — Causes, Effects and Future Actions</title>
+  <style>
+    :root {
+      --bg-canvas: #eef5f0;
+      --bg-gradient: radial-gradient(circle at 12% 10%, #dff0e5 0%, #eef5f0 48%, #e4efe8 100%);
+      --surface: #ffffff;
+      --surface-soft: #f5faf6;
+      --surface-accent: #e5f2e9;
+      --ink: #16261d;
+      --ink-muted: #4b6154;
+      --primary: #1b6b43;
+      --primary-dark: #124b2e;
+      --primary-light: #2b8a59;
+      --accent-amber: #d98218;
+      --accent-amber-bg: #fff6e5;
+      --danger: #c0392b;
+      --border: #cfe0d5;
+      --shadow-sm: 0 2px 8px rgba(18, 75, 46, 0.06);
+      --shadow-md: 0 12px 32px rgba(18, 75, 46, 0.10);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(27, 107, 67, 0.12);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--accent-amber));
+      transition: width var(--transition);
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 18px 36px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.88rem;
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .course-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(43, 138, 89, 0.18);
+    }
+
+    .jump-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jump-wrap label {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .jump-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .slide {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(207, 224, 213, 0.85);
+      border-top: 6px solid var(--primary);
+      min-height: 66vh;
+      animation: slideIn 0.32s ease;
+    }
+
+    .slide.on { display: block; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide.title {
+      display: none;
+      text-align: center;
+      padding: 48px 32px;
+      background: linear-gradient(165deg, #ffffff 0%, #f3fbf5 100%);
+    }
+
+    .slide.title.on {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      color: var(--primary-dark);
+      font-size: clamp(1.85rem, 4vw, 2.6rem);
+      line-height: 1.18;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      max-width: 24ch;
+    }
+
+    .sub {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin: 0 0 24px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 820px;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .meta-card span {
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .hero-cta {
+      margin-top: 26px;
+      padding: 12px 26px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .hero-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--surface-accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+
+    p { margin: 0 0 12px; }
+
+    ul.clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding: 12px 14px 12px 38px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      line-height: 1.48;
+    }
+
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 15px;
+      top: 11px;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .ex-box {
+      background: linear-gradient(135deg, #f2faf5 0%, #e7f4ec 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin: 10px 0;
+      font-size: 0.96rem;
+    }
+
+    .note {
+      background: var(--accent-amber-bg);
+      border: 1px solid #f4d396;
+      border-left: 4px solid var(--accent-amber);
+      color: #4d3309;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      margin-top: 12px;
+    }
+
+    .tw {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin: 14px 0;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: var(--surface);
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    td {
+      border-top: 1px solid var(--border);
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.94rem;
+    }
+
+    tbody tr:nth-child(even) td { background: var(--surface-soft); }
+    tbody tr:hover td { background: #edf7f0; }
+
+    /* Interactive 3D Flashcards */
+    .vocab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .mini-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mini-btn:hover {
+      background: var(--surface-accent);
+      border-color: var(--primary);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      perspective: 900px;
+      min-height: 140px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ci {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 140px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card.f .ci { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--border);
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .card:hover .face {
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+
+    .front { background: linear-gradient(160deg, #ffffff 0%, #f3faf5 100%); }
+    .back {
+      background: var(--accent-amber-bg);
+      border-color: #eab95c;
+      transform: rotateY(180deg);
+    }
+
+    .emo { font-size: 1.75rem; line-height: 1; margin-bottom: 6px; }
+    .w { font-weight: 700; color: var(--primary-dark); font-size: 1.12rem; }
+    .h { font-size: 0.72rem; color: var(--ink-muted); margin-top: 5px; font-weight: 500; }
+    .tr { font-weight: 700; color: #6b4407; font-size: 0.96rem; margin-bottom: 5px; }
+    .exs { font-size: 0.81rem; font-style: italic; color: #3d2c10; line-height: 1.35; }
+
+    /* Practice */
+    .pi {
+      margin-bottom: 12px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      line-height: 1.75;
+    }
+
+    input[type="text"], select {
+      padding: 7px 11px;
+      border: 1.5px solid #b7cbbd;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: var(--surface);
+      color: var(--ink);
+      margin: 0 4px;
+      transition: border-color var(--transition);
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 107, 67, 0.14);
+    }
+
+    .fb { display: inline-block; font-weight: 700; font-size: 0.9rem; margin-left: 8px; }
+    .ok { color: var(--primary); }
+    .bad { color: var(--danger); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button.btn-primary {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    button.sec {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.sec:hover { background: var(--surface-accent); }
+
+    .score {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-left: 6px;
+    }
+
+    /* Reflection Quotes Grid on Final Slide */
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 840px;
+      margin: 18px 0 8px;
+      text-align: left;
+    }
+
+    .quote-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quote-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    /* Bottom navigation */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav button {
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav button:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #pg {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 12px 28px; }
+      .slide { padding: 20px 16px; border-radius: 14px; }
+      .slide.title { padding: 32px 18px; }
+      .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .nav button { padding: 9px 14px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="bar"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="course-tag">
+        <span class="course-dot"></span>
+        <span>🌎 Inglés II · Unit 3 · Causes, Effects and Future Actions</span>
+      </div>
+      <div class="jump-wrap">
+        <label for="slideJump">Slide:</label>
+        <select id="slideJump" class="jump-select" aria-label="Jump to slide"></select>
+      </div>
+    </header>
+
+    <!-- Slide 0: Cover -->
+    <section class="slide title">
+      <span class="hero-badge">📘 Interactive Grammar Presentation · Unit 3</span>
+      <h1>🔗 Causes, Effects and Future Actions</h1>
+      <p class="sub">Inglés II · Licenciatura en Educación Ambiental y Gestión de Riesgos · UVEG</p>
+      <div class="hero-meta">
+        <div class="meta-card">
+          <strong>🗂️ Vocabulary</strong>
+          <span>16 interactive flashcards with translations and context examples</span>
+        </div>
+        <div class="meta-card">
+          <strong>🔗 Cause and effect</strong>
+          <span>because, so, as a result, therefore</span>
+        </div>
+        <div class="meta-card">
+          <strong>🔮 Future forms</strong>
+          <span>will and be going to for predictions, plans and evidence</span>
+        </div>
+      </div>
+      <button type="button" class="hero-cta" onclick="show(1)">Start Presentation ▶</button>
+    </section>
+
+    <!-- Slide 1: Vocabulary -->
+    <section class="slide">
+      <span class="slide-kicker">01 · Unit 3 Vocabulary</span>
+      <h2>🗂️ Unit 3 Vocabulary</h2>
+      <div class="vocab-toolbar">
+        <span>Click any card to flip it and see the translation and an example.</span>
+        <button type="button" class="mini-btn" id="reset">🔄 Reset all cards</button>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🔗</span><span class="w">cause</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">causa</span><span class="exs">"The cause of the flood was heavy rain."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">➡️</span><span class="w">effect</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">efecto, consecuencia</span><span class="exs">"One effect was damage to roads."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🌡️</span><span class="w">climate change</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">cambio climático</span><span class="exs">"Climate change is warming the planet."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🌪️</span><span class="w">extreme weather</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">clima extremo</span><span class="exs">"Extreme weather is becoming more common."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">📢</span><span class="w">warning</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">aviso, alerta</span><span class="exs">"The warning did not arrive."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🏖️</span><span class="w">coast</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">costa</span><span class="exs">"The coast was losing land."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🌳</span><span class="w">mangrove</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">manglar</span><span class="exs">"Mangroves protect the coast."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🛡️</span><span class="w">protect</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">proteger</span><span class="exs">"Trees protect families from waves."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🧰</span><span class="w">resources</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">recursos</span><span class="exs">"Poor communities have fewer resources."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🎓</span><span class="w">education</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">educación</span><span class="exs">"Education saves lives."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">📉</span><span class="w">loss</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">pérdida</span><span class="exs">"The flood caused a big loss of crops."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">📈</span><span class="w">increase</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">aumentar</span><span class="exs">"Floods will increase in the future."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🧱</span><span class="w">reduce</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">reducir</span><span class="exs">"Drills reduce risk."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🔮</span><span class="w">prediction</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">predicción</span><span class="exs">"Experts make a prediction about the storm."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">🗺️</span><span class="w">plan</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">plan</span><span class="exs">"We have a plan for the next rainy season."</span></div></div></div>
+        <div class="card"><div class="ci"><div class="face front"><span class="emo">⚠️</span><span class="w">risk</span><span class="h">Click to flip</span></div><div class="face back"><span class="tr">riesgo</span><span class="exs">"The risk of landslides is high."</span></div></div></div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Cause and effect connectors -->
+    <section class="slide">
+      <span class="slide-kicker">02 · Cause and Effect Connectors</span>
+      <h2>🔗 Because, so, as a result, therefore</h2>
+      <p>We use these words to explain <strong>why</strong> something happens and <strong>what happened next</strong>.</p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Connector</th>
+              <th>Use</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>because</strong></td>
+              <td>introduces the <strong>cause</strong></td>
+              <td>People left <strong>because</strong> they received a warning.</td>
+            </tr>
+            <tr>
+              <td><strong>so</strong></td>
+              <td>introduces the <strong>effect</strong></td>
+              <td>The river was rising, <strong>so</strong> people left their homes.</td>
+            </tr>
+            <tr>
+              <td><strong>as a result</strong></td>
+              <td>effect, in a new sentence (use a comma)</td>
+              <td>The alert did not arrive. <strong>As a result</strong>, many people were in danger.</td>
+            </tr>
+            <tr>
+              <td><strong>therefore</strong></td>
+              <td>effect, more formal</td>
+              <td>The coast is eroding. <strong>Therefore</strong>, villagers plant mangroves.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        💡 <strong>Remember:</strong> cause + <strong>because</strong> + reason. Reason + <strong>so</strong> + result. They say the same thing in a different order: <em>People left because there was a warning</em> = <em>There was a warning, so people left.</em>
+      </div>
+    </section>
+
+    <!-- Slide 3: Practice 1 -->
+    <section class="slide">
+      <span class="slide-kicker">03 · Interactive Practice</span>
+      <div id="p1">
+        <h2>✏️ Practice: because, so or as a result?</h2>
+        <p>Choose the best word.</p>
+        <div class="pi">1. The community had no drills, <select data-ans="so"><option value=""></option><option>because</option><option>so</option><option>as a result</option></select> people did not know what to do.<span class="fb"></span></div>
+        <div class="pi">2. People left quickly <select data-ans="because"><option value=""></option><option>because</option><option>so</option><option>as a result</option></select> they received a clear warning.<span class="fb"></span></div>
+        <div class="pi">3. Mangroves protect the coast. <select data-ans="As a result"><option value=""></option><option>Because</option><option>So</option><option>As a result</option></select>, fewer houses are damaged.<span class="fb"></span></div>
+        <div class="pi">4. The road closed <select data-ans="because"><option value=""></option><option>because</option><option>so</option><option>as a result</option></select> the bridge was broken.<span class="fb"></span></div>
+        <div class="pi">5. The alert did not arrive. <select data-ans="As a result"><option value=""></option><option>Because</option><option>So</option><option>As a result</option></select>, people did not evacuate.<span class="fb"></span></div>
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="check('p1')">✅ Check answers</button>
+          <button type="button" class="sec" onclick="reveal('p1')">💡 Show answers</button>
+          <span class="score"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Future with will -->
+    <section class="slide">
+      <span class="slide-kicker">04 · Predictions &amp; Decisions</span>
+      <h2>🔮 Future with <em>will</em></h2>
+      <p>We use <strong>will</strong> for <strong>predictions</strong> and for <strong>decisions made at the moment of speaking</strong>.</p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>✅ Affirmative</th>
+              <th>❌ Negative</th>
+              <th>❓ Question</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Floods <strong>will increase</strong>.</td>
+              <td>The mangroves <strong>will not (won't) disappear</strong>.</td>
+              <td><strong>Will</strong> the river rise?</td>
+            </tr>
+            <tr>
+              <td>I <strong>will help</strong> you.</td>
+              <td>She <strong>won't leave</strong> the shelter.</td>
+              <td><strong>Will</strong> they evacuate?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ex-box">🧩 <strong>Form:</strong> subject + <strong>will</strong> + base verb (no -s, no -ing). It is the same for all subjects: I will, you will, he will, we will, they will.</div>
+      <div class="ex-box">🕒 <strong>Time expressions:</strong> tomorrow, next week, in the future, in 2050, soon. <strong>Signal words:</strong> I think, probably, maybe, experts say.</div>
+    </section>
+
+    <!-- Slide 5: Future with be going to -->
+    <section class="slide">
+      <span class="slide-kicker">05 · Plans &amp; Evidence</span>
+      <h2>🗺️ Future with <em>be going to</em></h2>
+      <p>We use <strong>be going to</strong> for <strong>plans</strong> and for predictions when we have <strong>evidence</strong> now.</p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>✅ Affirmative</th>
+              <th>❌ Negative</th>
+              <th>❓ Question</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>We <strong>are going to plant</strong> trees.</td>
+              <td>He <strong>is not going to leave</strong>.</td>
+              <td><strong>Are</strong> they <b>going to</b> practise a drill?</td>
+            </tr>
+            <tr>
+              <td>It <strong>is going to rain</strong>.</td>
+              <td>I <strong>am not going to</strong> go.</td>
+              <td><strong>Is</strong> the school <strong>going to</strong> close?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ex-box">🧩 <strong>Form:</strong> am / is / are + <strong>going to</strong> + base verb. <em>I am, you/we/they are, he/she/it is.</em></div>
+      <div class="ex-box">🌧️ <strong>Evidence:</strong> Look at those black clouds! It <strong>is going to</strong> rain. <strong>📋 Plan:</strong> The authorities <strong>are going to</strong> open the shelter on Monday.</div>
+    </section>
+
+    <!-- Slide 6: Will vs. be going to -->
+    <section class="slide">
+      <span class="slide-kicker">06 · Grammar Contrast</span>
+      <h2>⚖️ Will or be going to?</h2>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th>will</th>
+              <th>be going to</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Use</strong></td>
+              <td>prediction (opinion), decision now, offers</td>
+              <td>plan or intention, prediction with evidence</td>
+            </tr>
+            <tr>
+              <td><strong>Example</strong></td>
+              <td>I think the sea level <strong>will</strong> rise.</td>
+              <td>We <strong>are going to</strong> plant mangroves next month.</td>
+            </tr>
+            <tr>
+              <td><strong>Example</strong></td>
+              <td>The phone is ringing. I <strong>will</strong> answer it.</td>
+              <td>Look at the river! It <strong>is going to</strong> flood.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        💡 <strong>Tip:</strong> If you already have a plan or you can <strong>see</strong> the evidence, use <strong>be going to</strong>. If it is your opinion or a quick decision, use <strong>will</strong>.
+      </div>
+    </section>
+
+    <!-- Slide 7: Practice 2 -->
+    <section class="slide">
+      <span class="slide-kicker">07 · Interactive Practice</span>
+      <div id="p2">
+        <h2>✏️ Practice: will or be going to?</h2>
+        <p>Choose the best option.</p>
+        <div class="pi">1. Look at those dark clouds! It <select data-ans="is going to"><option value=""></option><option>will</option><option>is going to</option></select> rain.<span class="fb"></span></div>
+        <div class="pi">2. I think floods <select data-ans="will"><option value=""></option><option>will</option><option>are going to</option></select> increase in the future.<span class="fb"></span></div>
+        <div class="pi">3. We have a plan: we <select data-ans="are going to"><option value=""></option><option>will</option><option>are going to</option></select> plant 50 trees on Saturday.<span class="fb"></span></div>
+        <div class="pi">4. "The phone is ringing." "I <select data-ans="will"><option value=""></option><option>will</option><option>am going to</option></select> answer it."<span class="fb"></span></div>
+        <div class="pi">5. The authorities <select data-ans="are going to"><option value=""></option><option>will</option><option>are going to</option></select> have a drill next week. They have the date.<span class="fb"></span></div>
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="check('p2')">✅ Check answers</button>
+          <button type="button" class="sec" onclick="reveal('p2')">💡 Show answers</button>
+          <span class="score"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Practice 3 -->
+    <section class="slide">
+      <span class="slide-kicker">08 · Interactive Practice</span>
+      <div id="p3">
+        <h2>⌨️ Practice: write the verb</h2>
+        <p>Write the correct form. Use the verb in brackets.</p>
+        <div class="pi">1. Experts say that extreme weather <input type="text" size="14" data-ans="will become|will be" placeholder="verb" /> (become) more common.<span class="fb"></span></div>
+        <div class="pi">2. We <input type="text" size="18" data-ans="are going to prepare" placeholder="verb" /> (prepare) an emergency plan next week.<span class="fb"></span></div>
+        <div class="pi">3. The mangroves <input type="text" size="18" data-ans="won't disappear|will not disappear" placeholder="verb" /> (not / disappear).<span class="fb"></span></div>
+        <div class="pi">4. <input type="text" size="8" data-ans="Are" placeholder="verb" /> they going to practise the drill? (be)<span class="fb"></span></div>
+        <div class="pi">5. She <input type="text" size="20" data-ans="is not going to leave|isn't going to leave" placeholder="verb" /> (not / leave) the shelter.<span class="fb"></span></div>
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="check('p3')">✅ Check answers</button>
+          <button type="button" class="sec" onclick="reveal('p3')">💡 Show answers</button>
+          <span class="score"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Mini production -->
+    <section class="slide">
+      <span class="slide-kicker">09 · Writing Task</span>
+      <h2>✍️ Mini production</h2>
+      <p>Write 5 sentences about a problem in your community.</p>
+      <ul class="clean-list">
+        <li>🔗 Use <strong>because</strong>, <strong>so</strong> and <strong>as a result</strong>.</li>
+        <li>🔮 Include one prediction with <strong>will</strong> and one plan with <strong>be going to</strong>.</li>
+        <li>🗂️ Use at least four words from the Unit 3 vocabulary.</li>
+      </ul>
+      <div class="ex-box">
+        <strong>✨ Example:</strong> Heavy rain falls every year in my community. The river rises <strong>because</strong> there are no trees on the hills. People did not get a warning, <strong>so</strong> they did not leave. <strong>As a result</strong>, many houses were damaged. I think floods <strong>will</strong> increase, but the neighbours <strong>are going to</strong> plant trees.
+      </div>
+    </section>
+
+    <!-- Slide 10: Motivational & Reflective Closing -->
+    <section class="slide title">
+      <span class="hero-badge">🌱 Unit 3 Completed · Reflection &amp; Action</span>
+      <h1>Great job! 🌟</h1>
+      <p class="sub">You reviewed cause and effect connectors, <em>will</em> and <em>be going to</em>.</p>
+      <div class="quote-grid">
+        <div class="quote-card">
+          <p>🌿 <strong>"Small actions today protect our communities tomorrow."</strong><br>Every tree planted and every emergency plan prepared builds a safer future.</p>
+        </div>
+        <div class="quote-card">
+          <p>🎓 <strong>"Technology gives the warning, but education saves lives."</strong><br>Sharing knowledge in your community turns awareness into real resilience.</p>
+        </div>
+        <div class="quote-card">
+          <p>🤝 <strong>"Understanding causes empowers us to change the effects."</strong><br>Keep practising and applying English to environmental risk management!</p>
+        </div>
+      </div>
+      <button type="button" class="hero-cta" onclick="show(0)">🔄 Start again</button>
+    </section>
+
+    <nav class="nav" aria-label="Slide navigation">
+      <button type="button" id="prev">◀ Previous</button>
+      <span id="pg"></span>
+      <button type="button" id="next">Next ▶</button>
+    </nav>
+    <p class="kbd-hint">⌨️ Tip: Use ← and → arrow keys to move between slides.</p>
+  </div>
+
+  <script>
+    let cur = 0;
+    const S = [...document.querySelectorAll('.slide')];
+    const jumpSelect = document.getElementById('slideJump');
+
+    S.forEach((s, idx) => {
+      const heading = s.querySelector('h1, h2');
+      const labelText = heading ? heading.textContent.trim() : `Slide ${idx + 1}`;
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${idx + 1}. ${labelText.slice(0, 44)}${labelText.length > 44 ? '…' : ''}`;
+      jumpSelect.appendChild(opt);
+    });
+
+    jumpSelect.addEventListener('change', (e) => show(Number(e.target.value)));
+
+    function show(n) {
+      S[cur].classList.remove('on');
+      cur = Math.max(0, Math.min(S.length - 1, n));
+      S[cur].classList.add('on');
+      document.getElementById('pg').textContent = (cur + 1) + ' / ' + S.length;
+      jumpSelect.value = cur;
+      document.getElementById('bar').style.width = ((cur + 1) / S.length * 100) + '%';
+      document.getElementById('prev').disabled = cur === 0;
+      document.getElementById('next').disabled = cur === S.length - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function norm(s) {
+      return s.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’]/g, "'");
+    }
+
+    function check(id) {
+      const box = document.getElementById(id);
+      let ok = 0, tot = 0;
+      box.querySelectorAll('[data-ans]').forEach(el => {
+        tot++;
+        const v = norm(el.value || '');
+        const ans = el.dataset.ans.split('|').map(norm);
+        const fb = el.parentElement.querySelector('.fb');
+        if (ans.includes(v)) {
+          ok++;
+          fb.textContent = '✔ Correct!';
+          fb.className = 'fb ok';
+        } else {
+          fb.textContent = '✘ Try again';
+          fb.className = 'fb bad';
+        }
+      });
+      box.querySelector('.score').textContent = 'Score: ' + ok + ' / ' + tot;
+    }
+
+    function reveal(id) {
+      const box = document.getElementById(id);
+      box.querySelectorAll('[data-ans]').forEach(el => {
+        el.value = el.dataset.ans.split('|')[0];
+        const fb = el.parentElement.querySelector('.fb');
+        fb.textContent = '✔';
+        fb.className = 'fb ok';
+      });
+      check(id);
+    }
+
+    document.getElementById('prev').onclick = () => show(cur - 1);
+    document.getElementById('next').onclick = () => show(cur + 1);
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowRight') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+    });
+    document.querySelectorAll('.card').forEach(c => c.onclick = () => c.classList.toggle('f'));
+    document.getElementById('reset').onclick = () => document.querySelectorAll('.card').forEach(c => c.classList.remove('f'));
+
+    show(0);
+  </script>
+</body>
+</html>
