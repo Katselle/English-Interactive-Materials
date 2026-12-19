@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English II · Unit 4 — Advice, rules and safety</title>
+  <style>
+    :root {
+      --bg-canvas: #eef5f0;
+      --bg-gradient: radial-gradient(circle at 12% 10%, #dff0e5 0%, #eef5f0 48%, #e4efe8 100%);
+      --surface: #ffffff;
+      --surface-soft: #f5faf6;
+      --surface-accent: #e5f2e9;
+      --ink: #16261d;
+      --ink-muted: #4b6154;
+      --primary: #1b6b43;
+      --primary-dark: #124b2e;
+      --primary-light: #2b8a59;
+      --accent-amber: #d98218;
+      --accent-amber-bg: #fff6e5;
+      --danger: #c0392b;
+      --danger-bg: #fdecea;
+      --border: #cfe0d5;
+      --shadow-sm: 0 2px 8px rgba(18, 75, 46, 0.06);
+      --shadow-md: 0 12px 32px rgba(18, 75, 46, 0.10);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 5px;
+      background: rgba(27, 107, 67, 0.12);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--accent-amber));
+      transition: width var(--transition);
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 18px 36px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.88rem;
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .course-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(43, 138, 89, 0.18);
+    }
+
+    .jump-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jump-wrap label {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .jump-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .jump-select:focus {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 1px;
+    }
+
+    .slide {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(207, 224, 213, 0.85);
+      border-top: 6px solid var(--primary);
+      min-height: 68vh;
+      animation: slideIn 0.32s ease;
+    }
+
+    .slide.on { display: block; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide.title {
+      display: none;
+      text-align: center;
+      padding: 48px 32px;
+      background: linear-gradient(165deg, #ffffff 0%, #f3fbf5 100%);
+    }
+
+    .slide.title.on {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      color: var(--primary-dark);
+      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      max-width: 26ch;
+    }
+
+    .sub {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin: 0 0 24px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 820px;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .meta-card span {
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .hero-cta {
+      margin-top: 26px;
+      padding: 12px 26px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .hero-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--surface-accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+
+    p { margin: 0 0 12px; }
+
+    ul.clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding: 12px 14px 12px 38px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      line-height: 1.48;
+    }
+
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 15px; top: 11px;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .ex-box {
+      background: linear-gradient(135deg, #f2faf5 0%, #e7f4ec 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin: 10px 0;
+      font-size: 0.96rem;
+    }
+
+    .note {
+      background: var(--accent-amber-bg);
+      border: 1px solid #f4d396;
+      border-left: 4px solid var(--accent-amber);
+      color: #4d3309;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      margin-top: 12px;
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 840px;
+      margin: 14px 0 8px;
+      text-align: left;
+    }
+
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quote-card.amber {
+      border-top-color: var(--accent-amber);
+      background: #fffcf5;
+    }
+
+    .quote-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .quote-card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .quote-card.amber strong { color: #7d4a08; }
+
+    .quote-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .tw {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin: 14px 0;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: var(--surface);
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    td {
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.94rem;
+    }
+
+    tbody tr:nth-child(even) td { background: var(--surface-soft); }
+    tbody tr:hover td { background: #edf7f0; }
+
+    .vocab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .mini-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mini-btn:hover {
+      background: var(--surface-accent);
+      border-color: var(--primary);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      perspective: 900px;
+      min-height: 142px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      min-height: 142px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card.f .card-inner { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--border);
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .card:hover .card-face {
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+
+    .card-front {
+      background: linear-gradient(160deg, #ffffff 0%, #f3faf5 100%);
+    }
+
+    .card-emoji {
+      font-size: 1.75rem;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .card-word {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .card-hint {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .card-back {
+      background: var(--accent-amber-bg);
+      border-color: #eab95c;
+      transform: rotateY(180deg);
+      justify-content: center;
+    }
+
+    .card-trans {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #6b4407;
+      margin-bottom: 5px;
+    }
+
+    .card-example {
+      font-size: 0.81rem;
+      font-style: italic;
+      color: #3d2c10;
+      line-height: 1.35;
+    }
+
+    .practice-item {
+      margin-bottom: 12px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      line-height: 1.8;
+    }
+
+    .practice-item input[type="text"],
+    .practice-item select {
+      padding: 7px 11px;
+      border: 1.5px solid #b7cbbd;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: var(--surface);
+      color: var(--ink);
+      margin: 0 4px;
+      transition: border-color var(--transition);
+    }
+
+    .practice-item input[type="text"]:focus,
+    .practice-item select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 107, 67, 0.14);
+    }
+
+    .fb {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-left: 8px;
+    }
+
+    .ok { color: var(--primary); }
+    .bad { color: var(--danger); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .score {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      margin-left: 4px;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover { background: var(--surface-accent); }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav button {
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav button:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #pg {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 12px 28px; }
+      .slide { padding: 20px 16px; border-radius: 14px; }
+      .slide.title { padding: 32px 18px; }
+      .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .nav button { padding: 9px 14px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="course-tag">
+        <span class="course-dot"></span>
+        <span>🌎 English II · Unit 4 · Advice, rules and safety</span>
+      </div>
+      <div class="jump-wrap">
+        <label for="slideJump">Slide:</label>
+        <select id="slideJump" class="jump-select" aria-label="Jump to slide"></select>
+      </div>
+    </header>
+
+    <!-- Slide 0: Cover -->
+    <section class="slide title" data-i="0">
+      <span class="hero-badge">📘 Interactive grammar presentation · Unit 4</span>
+      <h1>🧯 Advice, rules and safety: <em>should</em>, <em>must</em> and everything we've learned</h1>
+      <p class="sub">English II · Licenciatura en Educación Ambiental y Gestión de Riesgos · UVEG</p>
+      <div class="hero-meta">
+        <div class="meta-card">
+          <strong>🗂️ Vocabulary</strong>
+          <span>16 interactive flashcards with translations and context examples</span>
+        </div>
+        <div class="meta-card">
+          <strong>📣 Advice and rules</strong>
+          <span><em>should</em>, <em>shouldn't</em>, <em>must</em>, <em>mustn't</em></span>
+        </div>
+        <div class="meta-card">
+          <strong>🧭 Course review</strong>
+          <span>Present, past, future and safety comic guide together</span>
+        </div>
+      </div>
+      <button type="button" class="hero-cta" onclick="go(1)">Start presentation ▶</button>
+    </section>
+
+    <!-- Slide 1: Vocabulary -->
+    <section class="slide" data-i="1">
+      <span class="slide-kicker">01 · Unit 4 vocabulary</span>
+      <h2>🗂️ Unit 4 vocabulary</h2>
+      <div class="vocab-toolbar">
+        <span>Click any card to flip it and see the Spanish translation and an example in context.</span>
+        <button type="button" class="mini-btn" id="resetCardsBtn">🔄 Reset all cards</button>
+      </div>
+      <div class="cards" id="vocabCards">
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">🏃</span><span class="card-word">evacuate</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">evacuar</span><span class="card-example">"Families must evacuate quickly."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">📍</span><span class="card-word">meeting point</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">punto de reunión</span><span class="card-example">"Our meeting point is the school."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">🎒</span><span class="card-word">emergency kit</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">kit de emergencia</span><span class="card-example">"Every family should have an emergency kit."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">🔦</span><span class="card-word">flashlight</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">linterna</span><span class="card-example">"Pack a flashlight and batteries."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">🩹</span><span class="card-word">first aid</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">primeros auxilios</span><span class="card-example">"The kit has first aid supplies."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">📦</span><span class="card-word">supplies</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">suministros</span><span class="card-example">"We need water and food supplies."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">📋</span><span class="card-word">instructions</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">instrucciones</span><span class="card-example">"Follow the instructions."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">🏛️</span><span class="card-word">authorities</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">autoridades</span><span class="card-example">"Listen to the authorities."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">😌</span><span class="card-word">calm</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">tranquilo/a</span><span class="card-example">"You should stay calm."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">🚨</span><span class="card-word">alert</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">alerta</span><span class="card-example">"The alert arrived on my phone."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">🗺️</span><span class="card-word">evacuation route</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">ruta de evacuación</span><span class="card-example">"Use the evacuation route."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">🔔</span><span class="card-word">drill</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">simulacro</span><span class="card-example">"We practise a drill every year."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">🏠</span><span class="card-word">shelter</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">refugio</span><span class="card-example">"The shelter has beds and food."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">⚠️</span><span class="card-word">dangerous</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">peligroso</span><span class="card-example">"Flood water is dangerous."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">✅</span><span class="card-word">safe</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">seguro/a</span><span class="card-example">"Stay in a safe place."</span></div></div></div>
+        <div class="card" onclick="toggleCard(this)"><div class="card-inner"><div class="card-face card-front"><span class="card-emoji">💡</span><span class="card-word">advice</span><span class="card-hint">Click to flip</span></div><div class="card-face card-back"><span class="card-trans">consejo</span><span class="card-example">"Here is some advice for families."</span></div></div></div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Should and shouldn't -->
+    <section class="slide" data-i="2">
+      <span class="slide-kicker">02 · Should and shouldn't</span>
+      <h2>💡 Giving advice: <em>should</em> and <em>shouldn't</em></h2>
+      <p>We use <strong>should</strong> for advice and recommendations: it is a good idea.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>✅ Affirmative</th><th>❌ Negative</th><th>❓ Question</th></tr></thead>
+          <tbody>
+            <tr><td>Families <strong>should</strong> have a plan.</td><td>You <strong>shouldn't</strong> panic.</td><td><strong>Should</strong> we leave now?</td></tr>
+            <tr><td>She <strong>should</strong> listen to the radio.</td><td>He <strong>shouldn't</strong> go near the river.</td><td>What <strong>should</strong> people do?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ex-box">🧩 <strong>Form:</strong> subject + <strong>should / shouldn't</strong> + base verb. No <em>-s</em> in he/she/it, and no <em>do/does</em> in questions or negatives.</div>
+      <div class="note">❌ She shoulds go. &nbsp; ❌ Does she should go? &nbsp;&nbsp;|&nbsp;&nbsp; ✅ She <strong>should</strong> go. &nbsp; ✅ <strong>Should</strong> she go?</div>
+    </section>
+
+    <!-- Slide 3: Must and mustn't -->
+    <section class="slide" data-i="3">
+      <span class="slide-kicker">03 · Must and mustn't</span>
+      <h2>🚨 Strong rules: <em>must</em> and <em>mustn't</em></h2>
+      <p>We use <strong>must</strong> for strong rules or something very necessary. <strong>Mustn't</strong> means it is <strong>prohibited</strong> or very dangerous.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Modal</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>should</strong></td><td>good advice</td><td>You <strong>should</strong> pack water.</td></tr>
+            <tr><td><strong>shouldn't</strong></td><td>bad idea</td><td>You <strong>shouldn't</strong> wait for the last minute.</td></tr>
+            <tr><td><strong>must</strong></td><td>strong rule / necessary</td><td>You <strong>must</strong> follow the instructions.</td></tr>
+            <tr><td><strong>mustn't</strong></td><td>prohibited / dangerous</td><td>You <strong>mustn't</strong> drive through flood water.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">💡 <strong>Remember:</strong> <em>must</em> and <em>should</em> are followed by the base verb: <em>must go</em>, <em>should stay</em>.</div>
+    </section>
+
+    <!-- Slide 4: Practice 1 -->
+    <section class="slide" data-i="4">
+      <span class="slide-kicker">04 · Practice</span>
+      <div id="p1">
+        <h2>✏️ Practice: should, shouldn't, must or mustn't?</h2>
+        <p>Choose the best option.</p>
+        <div class="practice-item">1. Every family <select data-ans="should" aria-label="Question 1"><option value=""></option><option>should</option><option>mustn't</option></select> have an emergency kit. <span class="fb"></span></div>
+        <div class="practice-item">2. You <select data-ans="mustn't" aria-label="Question 2"><option value=""></option><option>must</option><option>mustn't</option></select> walk through flood water. It is dangerous. <span class="fb"></span></div>
+        <div class="practice-item">3. People <select data-ans="must" aria-label="Question 3"><option value=""></option><option>must</option><option>mustn't</option></select> follow the evacuation order. <span class="fb"></span></div>
+        <div class="practice-item">4. You <select data-ans="shouldn't" aria-label="Question 4"><option value=""></option><option>should</option><option>shouldn't</option></select> panic. Stay calm. <span class="fb"></span></div>
+        <div class="practice-item">5. Children <select data-ans="mustn't" aria-label="Question 5"><option value=""></option><option>must</option><option>mustn't</option></select> play near a broken bridge. <span class="fb"></span></div>
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="check('p1')">✅ Check answers</button>
+          <button type="button" class="btn-secondary" onclick="reveal('p1')">💡 Show answers</button>
+          <span class="score"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Course review -->
+    <section class="slide" data-i="5">
+      <span class="slide-kicker">05 · Course review</span>
+      <h2>🧭 Tense map: everything we studied</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Use</th><th>Structure</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Happening now</td><td>present continuous: am/is/are + -ing</td><td>The river <strong>is rising</strong> now.</td></tr>
+            <tr><td>Finished event</td><td>past simple: verb + -ed / irregular</td><td>The river <strong>rose</strong> last night.</td></tr>
+            <tr><td>Action in progress in the past</td><td>past continuous: was/were + -ing</td><td>It <strong>was raining</strong> when the landslide <strong>happened</strong>.</td></tr>
+            <tr><td>Prediction or opinion</td><td>will + base verb</td><td>Floods <strong>will increase</strong>.</td></tr>
+            <tr><td>Plan or evidence</td><td>be going to + base verb</td><td>We <strong>are going to</strong> practise a drill.</td></tr>
+            <tr><td>Advice / rule</td><td>should / must + base verb</td><td>You <strong>must</strong> follow the instructions.</td></tr>
+            <tr><td>Order and reason</td><td>first, then, after that, finally / because, so, as a result</td><td><strong>First</strong>, people left <b>because</b> there was a warning.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Slide 6: Practice 2 -->
+    <section class="slide" data-i="6">
+      <span class="slide-kicker">06 · Practice</span>
+      <div id="p2">
+        <h2>✏️ Practice: choose the correct tense</h2>
+        <p>Choose the best option.</p>
+        <div class="practice-item">1. Look! The authorities <select data-ans="are sending" aria-label="Tense 1"><option value=""></option><option>send</option><option>are sending</option><option>sent</option></select> an alert right now. <span class="fb"></span></div>
+        <div class="practice-item">2. Last year, the school <select data-ans="had" aria-label="Tense 2"><option value=""></option><option>has</option><option>had</option><option>is having</option></select> an earthquake drill. <span class="fb"></span></div>
+        <div class="practice-item">3. While we <select data-ans="were walking" aria-label="Tense 3"><option value=""></option><option>walked</option><option>were walking</option><option>are walking</option></select> to the shelter, it started to rain. <span class="fb"></span></div>
+        <div class="practice-item">4. I think the sea level <select data-ans="will" aria-label="Tense 4"><option value=""></option><option>will</option><option>is going</option></select> rise in the future. <span class="fb"></span></div>
+        <div class="practice-item">5. Next month, we <select data-ans="are going to" aria-label="Tense 5"><option value=""></option><option>are going to</option><option>will to</option></select> organize a drill in our neighbourhood. <span class="fb"></span></div>
+        <div class="practice-item">6. People <select data-ans="must" aria-label="Tense 6"><option value=""></option><option>must</option><option>musts</option></select> follow the instructions. <span class="fb"></span></div>
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="check('p2')">✅ Check answers</button>
+          <button type="button" class="btn-secondary" onclick="reveal('p2')">💡 Show answers</button>
+          <span class="score"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Practice 3 -->
+    <section class="slide" data-i="7">
+      <span class="slide-kicker">07 · Practice</span>
+      <div id="p3">
+        <h2>⌨️ Practice: write the verb</h2>
+        <p>Write the correct form. Use the verb in brackets.</p>
+        <div class="practice-item">1. The volunteers <input type="text" size="12" data-ans="carried" aria-label="Verb 1" /> (carry) water to the families yesterday. <span class="fb"></span></div>
+        <div class="practice-item">2. It <input type="text" size="14" data-ans="was raining" aria-label="Verb 2" /> (rain) when the landslide happened. <span class="fb"></span></div>
+        <div class="practice-item">3. You <input type="text" size="12" data-ans="shouldn't" aria-label="Verb 3" /> (should / not) ignore an alert. <span class="fb"></span></div>
+        <div class="practice-item">4. We <input type="text" size="22" data-ans="are going to practise|are going to practice" aria-label="Verb 4" /> (practise) a drill next week. <span class="fb"></span></div>
+        <div class="practice-item">5. The authorities <input type="text" size="14" data-ans="are asking" aria-label="Verb 5" /> (ask) people to evacuate now. <span class="fb"></span></div>
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="check('p3')">✅ Check answers</button>
+          <button type="button" class="btn-secondary" onclick="reveal('p3')">💡 Show answers</button>
+          <span class="score"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Final project guide -->
+    <section class="slide" data-i="8">
+      <span class="slide-kicker">08 · Final project guide</span>
+      <h2>🎨 Plan your safety comic</h2>
+      <p>Your final project is creative: a comic (at least 6 panels), a written description (120–150 words) and a video presentation.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Panel</th><th>What happens</th><th>Grammar</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>Situation now</td><td>present simple / continuous</td></tr>
+            <tr><td><strong>2</strong></td><td>A past event</td><td>past simple + past continuous</td></tr>
+            <tr><td><strong>3</strong></td><td>Cause and effect</td><td>because, so, as a result</td></tr>
+            <tr><td><strong>4</strong></td><td>At least 3 recommendations</td><td>should / shouldn't / must / mustn't</td></tr>
+            <tr><td><strong>5</strong></td><td>Plan or prediction</td><td>will / be going to</td></tr>
+            <tr><td><strong>6</strong></td><td>Final message</td><td>any structure</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ex-box">💬 <strong>Speech bubble model:</strong> Families <strong>should</strong> pack an emergency kit. You <strong>mustn't</strong> cross flood water. The authorities <strong>are going to</strong> organise a drill.</div>
+    </section>
+
+    <!-- Slide 9: Mini production -->
+    <section class="slide" data-i="9">
+      <span class="slide-kicker">09 · Mini production</span>
+      <h2>✍️ Mini production</h2>
+      <p>Write 5 safety recommendations for your community.</p>
+      <ul class="clean-list">
+        <li>📣 Use <strong>should</strong>, <strong>shouldn't</strong>, <strong>must</strong> and <strong>mustn't</strong>.</li>
+        <li>🔗 Use <strong>because</strong> to give a reason in at least two sentences.</li>
+        <li>🗂️ Use at least four words from the Unit 4 vocabulary.</li>
+      </ul>
+      <div class="ex-box"><strong>✨ Example:</strong> Families <strong>should</strong> choose a meeting point <strong>because</strong> an emergency can separate people. You <strong>mustn't</strong> use the elevator during an earthquake.</div>
+    </section>
+
+    <!-- Slide 10: Closing -->
+    <section class="slide title" data-i="10">
+      <span class="hero-badge">🎓 Course completed</span>
+      <h1>Congratulations! 🌟</h1>
+      <p class="sub">You finished English II. You can now describe what is happening, tell what happened, talk about the future and give safety recommendations in English.</p>
+
+      <div class="quote-grid">
+        <div class="quote-card"><span class="quote-icon">📢</span><strong>Warnings need understanding</strong><p>A warning only saves lives when people understand it and know what to do.</p></div>
+        <div class="quote-card amber"><span class="quote-icon">🛡️</span><strong>Disasters are not only about hazards</strong><p>Risk grows when a hazard meets vulnerability, and it falls with preparedness and education.</p></div>
+        <div class="quote-card"><span class="quote-icon">🤝</span><strong>Local action matters</strong><p>From mangroves in Cambodia to school drills, communities protect themselves when they act together.</p></div>
+      </div>
+
+      <div class="ex-box" style="max-width: 840px; width: 100%; text-align: left; margin-top: 12px;">
+        💭 <strong>Reflect:</strong> What are you going to do, and what are you going to teach others, to make your community safer?
+      </div>
+
+      <button type="button" class="hero-cta" onclick="go(0)">🔄 Start again</button>
+    </section>
+
+    <nav class="nav" aria-label="Slide navigation">
+      <button type="button" id="prevBtn" onclick="step(-1)">◀ Previous</button>
+      <span id="pg"></span>
+      <button type="button" id="nextBtn" onclick="step(1)">Next ▶</button>
+    </nav>
+    <p class="kbd-hint">⌨️ Tip: Use ← and → arrow keys to move between slides.</p>
+  </div>
+
+  <script>
+    let cur = 0;
+    const S = Array.from(document.querySelectorAll('.slide'));
+    const jumpSelect = document.getElementById('slideJump');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    S.forEach((s, idx) => {
+      const heading = s.querySelector('h1, h2');
+      const labelText = heading ? heading.textContent.trim() : `Slide ${idx + 1}`;
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${idx + 1}. ${labelText.slice(0, 44)}${labelText.length > 44 ? '…' : ''}`;
+      jumpSelect.appendChild(opt);
+    });
+
+    jumpSelect.addEventListener('change', (e) => go(Number(e.target.value)));
+
+    function go(n) {
+      cur = Math.max(0, Math.min(S.length - 1, n));
+      S.forEach((s, i) => s.classList.toggle('on', i === cur));
+      document.getElementById('pg').textContent = `${cur + 1} / ${S.length}`;
+      jumpSelect.value = cur;
+      progressBar.style.width = `${((cur + 1) / S.length) * 100}%`;
+      prevBtn.disabled = cur === 0;
+      nextBtn.disabled = cur === S.length - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function step(d) { go(cur + d); }
+    function toggleCard(card) { card.classList.toggle('f'); }
+
+    document.getElementById('resetCardsBtn').addEventListener('click', () => {
+      document.querySelectorAll('#vocabCards .card.f').forEach((card) => card.classList.remove('f'));
+    });
+
+    function norm(s) {
+      return s.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’]/g, "'");
+    }
+
+    function check(id) {
+      const box = document.getElementById(id);
+      let ok = 0, tot = 0;
+      box.querySelectorAll('[data-ans]').forEach((el) => {
+        tot++;
+        const v = norm(el.value || '');
+        const ans = el.dataset.ans.split('|').map(norm);
+        const fb = el.parentElement.querySelector('.fb');
+        if (ans.includes(v)) {
+          ok++;
+          fb.textContent = '✔ Correct!';
+          fb.className = 'fb ok';
+        } else {
+          fb.textContent = '✘ Try again';
+          fb.className = 'fb bad';
+        }
+      });
+      box.querySelector('.score').textContent = `Score: ${ok} / ${tot}`;
+    }
+
+    function reveal(id) {
+      const box = document.getElementById(id);
+      box.querySelectorAll('[data-ans]').forEach((el) => {
+        el.value = el.dataset.ans.split('|')[0];
+        const fb = el.parentElement.querySelector('.fb');
+        fb.textContent = '✔';
+        fb.className = 'fb ok';
+      });
+      check(id);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    });
+
+    go(0);
+  </script>
+</body>
+</html>
